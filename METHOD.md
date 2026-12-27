@@ -1,0 +1,49 @@
+# How these scrolls are made
+
+This page goes with my first passes over PHerc. 139, 332, 842, 1451, 1667 and Paris 4. The numbers of one scroll stand in its own NOTES.md.
+
+## From the scan to flat turns
+
+1. **Reading.** The public winding surface model v3 reads the scan at 7.9 to 9.6 µm, in tiles of 192 voxels, one every 96. Inside a tile its phase is a whole number on each sheet. But every tile starts counting anywhere.
+2. **Counting.** A program gives every place on a sheet a whole number, and neighbouring places vote on it. For two places up to 1 mm apart, every tile that sees both says how many sheets lie between them, and the vote counts by how many tiles agree. Votes that stay broken lose weight from round to round, so a few wrong ones can't bend a sheet. On Paris 4 repeating a number is dear and skipping one is cheap, so there's room where a sheet is missing. Nobody traces a surface or sets a seed, only the centre line of the scroll goes in too.
+3. **Laying flat.** Places with the same number are laid into the plane as rigidly as possible, then every node goes back onto its own sheet. On Paris 4 it moves at most 96 µm along the normal. It stays when papyrus lies within 29 µm. Where two layers have one number, the smaller one goes into `second_layers/`, or out when it's closer than 48 µm.
+4. **Holes and air.** Over a hole a turn runs on when both sides have its number, and the place is marked. What runs through air goes out, and what lies on the scroll's case too, it has no fibres.
+5. **Cuts.** From one node to the next a turn should run along the layers of the scan, so the way across them is measured at each step. The direction of the layers comes from the structure tensor of the scan at both ends, so from where the grey values change most. The model that made the count isn't asked. A sheet with its gap is 8 to 10 voxels thick. So it's cut where the way across is 10 voxels or more, or 9 over a missing node. That's at 9.4 to 9.6 µm a voxel. For PHerc. 842 at 7.9 µm it's 12 and 11.
+6. **Weighing.** Two sheets without a gap look like one to the model. So the grey values above air are summed up from one sheet to the next, averaged along the sheet and compared with the weight of one. On Paris 4 that helps to make the first numbers, on PHerc. 1667 it's a check after the count. There my first count had taken what looks like a glued joint of two papyrus sheets for a turn. The team's sheets showed it, and the place weighs 1.7 times as much as the turns around it. So that turn went out. Four more places weigh 1.6 to 1.9 times as much and are only marked.
+7. **Ink.** A public ink model reads the layers around each finished turn. For Paris 4 it's the ink volume of the Vesuvius Challenge.
+
+## How often it fails
+
+- **The count.** On Paris 4 the team counted steps from sheet to sheet by hand. Of the 1,756 with both sheets in my set 97.0% are right.
+- **The cut.** On Paris 4 it had seen 9 of 16 faults, it misses a surface that slides over slowly. Of 20 places it cut, 15 were faults and 5 were good papyrus.
+
+## How these faults are counted
+
+Windows of 5 x 5 mm are drawn at random, with the seed written down first. Every line in them is followed on the enlarged scan, twice, and the second pass doesn't get the list of the first. A fault is a place where the line goes over to another sheet or cuts off a fold. For Paris 4 it's 40 random pieces of 1 cm, checked once.
+
+Two passes also tell how many are missed. If they find n1 and n2 faults and m are the same, there are about n1 x n2 / m. On PHerc. 139 it was 38 and 29 with 24 the same, so about 46. That's only right when they miss by chance, and both miss the hard places. So two search programs that don't know the lists look for more, and what they point at is mixed with random places and judged again blind. On PHerc. 332 they had found only 6 of the 57 known faults, so most of the unknown ones escape them too.
+
+## What the words mean
+
+- **Papyrus** is every voxel above the Otsu level of the scan, the grey value that parts it best from air.
+- It **has a turn** when one lies within 77 µm (75 for PHerc. 139). So the missing share can be more: a missed sheet that touches one of mine counts as found.
+- **Area** is counted with every grid point as a small square, and again with only the squares that have all four corners, a few percent less.
+
+## What the folders hold
+
+Every NOTES.md lists the files of its own scroll.
+
+- `turns/`: one mesh for each turn (tifxyz, opens in VC3D). Its `mark.tif` is 1 on papyrus, 2 over a hole, 3 where it's stretched more than 1.5 times, 4 where the number is in doubt: the winding model contradicts it, it lies beside a cut, or the surface slants across the layers.
+- `pictures/` and `ink/`: every turn laid flat, papyrus with ink and the ink alone.
+- `second_layers/`: smaller layers with the number of a turn.
+- `turns.csv`: area, planes and marks of every turn.
+- `by_lot.csv`: the faults from the random windows. `by_lot_search.csv` (not for every scroll): what the search programs pointed at. For Paris 4 it's `compare/`.
+- `known_places.csv`: places other people named or that are known from other tests, for PHerc. 1667 the window faults too.
+- `locate.py`: which turn a point or a segment lies on.
+
+## What this can't show
+
+- A sheet that's missed everywhere shifts every number outside of it, and no line shows that. Only other people's lines and sheets do.
+- The ink model also marks some fibres and cracks.
+
+The code follows under MIT in January 2027. Thanks to the Vesuvius Challenge, to Sean Johnson and the team for the winding model and to Priyank Aranke for the Studio ink model.
