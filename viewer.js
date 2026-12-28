@@ -289,7 +289,7 @@
     return { note: (on ? head + (next && `, ${next}`) : `${head}. ${away}`) + (doubt ? ', the number is in doubt here' : '') + (!sure ? '. locate.py in the repository is exact' : ''), head, lines }
   }
   let asked = 0
-  async function toPoint(z, y, x, zoom, name) {
+  async function toPoint(z, y, x, zoom, name, turned) {
     const me = ++asked, p = [z, y, x].map(v => (v - off) / mul), want = [...turns, ...extra].filter(v => v.name.replace(/^t0*/, '') === String(name))
     if (!turns.some(v => high(v, p))) return note('No sheet at that height')
     note('Looking for that place')
@@ -306,13 +306,23 @@
     viewer.viewport.zoomTo(zoom || scan.imageToViewportZoom(1), null, true)
     viewer.viewport.panTo(toView(f.x, f.y), true)
     show({ ...f, ...said })
-    note(said.note)
+    note(turned ? 'Read as x y z. ' + said.note : said.note)
+  }
+  async function turnedOrder(z, y, x) {                  // VC3D shows x y z: when a place lies off every turn, the other order is tried
+    const far = async q => {
+      const p = q.map(v => (v - off) / mul)
+      if (!turns.some(v => high(v, p))) return 99
+      const near = await exact(p).catch(() => null) || await nearest(p, turns)
+      return near.length ? near[0].mm : 99
+    }
+    note('Looking for that place')
+    return await far([z, y, x]) > 1 && await far([x, y, z]) < 0.3
   }
   $('tools').addEventListener('submit', e => {
     e.preventDefault()
     const n = ($('goto').value.match(/\d+(\.\d+)?/g) || []).map(Number)
     if (n.length === 1) toTurn(n[0])
-    else if (n.length === 3) toPoint(...n)
+    else if (n.length === 3) turnedOrder(...n).then(turned => toPoint(...(turned ? n.reverse() : n), 0, 0, turned))
     else note('A turn number, or z y x')
   })
 
