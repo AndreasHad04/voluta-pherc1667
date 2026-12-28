@@ -252,7 +252,7 @@ Three more places have more papyrus than one sheet. They were found by weight an
 | 3 | 17 | 144.8 to 146.4 cm | 1.7 times | 6 of 8 | followed in the scan |
 | 4 | 9 | 168.5 to 169.4 cm | 1.85 times | 7 of 8 | by weight only |
 
-Weighed again on 16 other planes they have 1.6 to 2.0 times a usual sheet. A fifth place, on turn 35, had only 0.9 to 1.2 times there, so I took it off the list. The places count from the left end of the strip, like the page does. `joints.csv` has them in the scan and in the mesh too.
+Weighed again on 16 other planes they have 1.6 to 2.0 times a usual sheet. A fifth place, on turn 35, had only 0.9 to 1.2 times there, so I took it off the list. Another program weighed the papyrus between every turn and the next one on 17 planes. The five pairs with the most double papyrus begin at turns 9, 20, 17, 26 and 23, all four places are among them. The team's sheets run through turns 17, 20 and 23 and keep my numbers there, so no turn is missing at these three. The places count from the left end of the strip, like the page does. `joints.csv` has them in the scan and in the mesh too.
 
 ## Where the surface lies in the sheet
 
@@ -296,7 +296,7 @@ Thank you all, your sheets and programs showed me where mine goes wrong. If you 
 | `joints.csv` | the 4 places that may be glued joints |
 | `ink_places.csv` | windows where rows of ink stand out, with the middle in the mesh and in the scan |
 | `team_sheets.csv` | the team's sheets beside my numbers. Places are every third row and column of their meshes |
-| `locate.py`, `centre.csv` | which turns a segment lies on (`python locate.py turns my_segment`) or a point (`python locate.py turns 19839 2769 5630`), and the centre line it uses |
+| `locate.py`, `centre.csv` | which turns a segment lies on (`python locate.py turns my_segment`) or a point (`python locate.py turns 19839 2769 5630`), and the centre line it uses, which a program of mine found in the scan |
 | `turnmap.py` | reads the number map from the [release](https://github.com/AndreasHad04/voluta-pherc1667/releases/latest) |
 
 ## Licence and credits
