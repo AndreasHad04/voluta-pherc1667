@@ -157,11 +157,24 @@
     $('card').hidden = false
     history.replaceState(null, '', link(f))
   }
+  const SAYS = {
+    2: 'The sheet has a hole here, the surface only bridges it.', 3: 'The sheet is stretched here on the flat picture.', 4: 'The number is in doubt here.',
+    5: 'The surface steps across the layers here, very likely onto another sheet.', 6: 'The scan shows no papyrus here.'
+  }
+  async function closer(f) {                           // a clicked place once more on every node of its turn, with what the mark there says
+    const g = f.v.name.length > 4 ? null : await whole(f.v).catch(() => null), i = (f.y - f.v.y) * P.shrink / 16, j = (f.x - f.v.x) * P.shrink / 16
+    if (!g) return await doubtful(f).catch(() => false) ? { ...f, lines: [SAYS[4]] } : null
+    const p = sheet(g, i, j), says = SAYS[g.mark[Math.min(g.m - 1, Math.round(i)) * g.n + Math.min(g.n - 1, Math.round(j))]]
+    return { ...f, p: p || f.p, lines: says ? [says] : p ? [] : ['The edge of a hole, so the place is only roughly right.'] }
+  }
   viewer.addHandler('canvas-click', async e => {
     if (!e.quick) return
-    const q = toImage(viewer.viewport.pointFromPixel(e.position)), f = await find(q.x, q.y)
-    if (f) show(f)
-    else $('card').hidden = true
+    const q = toImage(viewer.viewport.pointFromPixel(e.position)), me = ++asked, f = await find(q.x, q.y)
+    if (me !== asked) return
+    if (!f) return $('card').hidden = true
+    show(f)
+    const c = await closer(f)
+    if (c && me === asked) show(c)
   })
 
   let timer
@@ -274,6 +287,12 @@
     Object.assign(near[0], onStrip(near[0].v, { step: 16 }, near[0]))      // the strip has the nodes of the mesh
     return near
   }
+  async function onTurn(p, v) {                        // the nearest place of one turn on every node, null without its finer file
+    const g = v.name.length > 4 ? null : await whole(v), q = g && closest(g, p)
+    if (!q) return null
+    const node = [Math.round(q.i), Math.round(q.j)], mark = g.mark[node[0] * g.n + node[1]]
+    return [{ v, ...q, ...onStrip(v, { step: 16 }, q), node, mark, doubt: mark === 4 }]
+  }
   async function pieces(p, f) {                        // the pieces of second layers a place lies on: at that height, on a turn round about, on the same side of the scroll as f
     const there = extra.filter(v => {
       const T = byNumber[v.t], side = T && (v.x + v.W / 2 - T.x) / T.W - (f.x - f.v.x) / f.v.W
@@ -313,7 +332,7 @@
     const me = ++asked, p = [z, y, x].map(v => (v - off) / mul), want = [...turns, ...extra].filter(v => v.name.replace(/^t0*/, '') === String(name))
     if (!turns.some(v => high(v, p))) return note('No sheet at that height')
     note('Looking for that place')
-    let near = want.length ? await nearest(p, want) : [], sure = near.length > 0 && near[0].mm <= ON      // a link names its turn
+    let near = want.length ? await onTurn(p, want[0]).catch(() => null) || await nearest(p, want) : [], sure = near.length > 0 && near[0].mm <= ON      // a link names its turn
     if (rough && !sure && near.length && near[0].mm < 1.5) return toPoint(...full(near[0].p), zoom, name)      // a rough place of that turn
     if (!sure) {
       near = await exact(p).catch(() => null)
@@ -323,8 +342,7 @@
     }
     const [f, g] = near, said = words(f, g, sure, await doubtful(f).catch(() => false))
     if (me !== asked) return
-    if (f.mm <= ON && f.mark === 2) said.lines.push('The sheet has a hole here, the surface only bridges it.')
-    if (f.mm <= ON && f.mark === 3) said.lines.push('The sheet is stretched here on the flat picture.')
+    if (f.mm <= ON && f.mark !== 4 && SAYS[f.mark]) said.lines.push(SAYS[f.mark])
     if (f.v.name.length > 4) await seconds(true)
     viewer.viewport.zoomTo(zoom || scan.imageToViewportZoom(1), null, true)
     viewer.viewport.panTo(toView(f.x, f.y), true)
