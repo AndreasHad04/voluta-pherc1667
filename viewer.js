@@ -89,7 +89,7 @@
   // and past an edge it can go on a little, because the mesh has up to three more nodes there. With every node at hand it is straight, as in locate.py
   function between(four, t, kept, past) {
     let [a, b, c, d] = four
-    if (!kept) return b && c && b.map((q, k) => q + t * (c[k] - q))
+    if (!kept) return t ? b && c && b.map((q, k) => q + t * (c[k] - q)) : b
     if (!t) return b
     if (past && !b && t > 0.2) b = further(c, d)
     if (past && !c && t < 0.8) c = further(four[1], a)
@@ -107,13 +107,27 @@
     }
     return between(around.map(a => between(around.map(b => node(i0 + a, j0 + b)), j - j0, kept, past)), i - i0, kept, past)
   }
-  const place = (v, g, x, y) => sheet(g, (y - v.y) * P.shrink / g.step, (x - v.x) * P.shrink / g.step, true)      // scan coordinate at a picture pixel
+  const place = (v, g, x, y, past) => sheet(g, (y - v.y) * P.shrink / g.step, (x - v.x) * P.shrink / g.step, past)      // scan coordinate at a picture pixel
+  const nodeAt = (g, i, j) => {
+    const k = 3 * (i * g.n + j)
+    return i >= 0 && j >= 0 && i < g.m && j < g.n && g.c[k] >= 0 ? [g.c[k], g.c[k + 1], g.c[k + 2]] : null
+  }
 
   const over = (v, x, y) => x >= v.x && x <= v.x + v.W && y >= v.y && y <= v.y + v.H
-  async function find(x, y) {                          // with the second layers switched on they lie on top
-    for (const v of [...($('second').checked ? extra : []), ...shown]) {
-      if (!over(v, x, y)) continue
-      const p = place(v, await grid(v), x, y)
+  async function find(x, y, hover) {                   // with the second layers switched on they lie on top
+    const there = [...($('second').checked ? extra : []), ...shown].filter(v => over(v, x, y)), fine = v => hover || v.name.length > 4 ? null : whole(v).catch(() => null)
+    let guess = null
+    for (const v of there) {
+      const g = await grid(v), p = place(v, g, x, y, false)
+      if (p) return { v, p, x, y }
+      const w = await fine(v), at = w && place(v, w, x, y, false)      // every node of this turn, before its neighbour is asked
+      if (at) return { v, p: at, x, y }
+      const q = !w && place(v, g, x, y, true)          // past the last kept node it's a guess, the turn can end there
+      if (q) guess ||= { v, p: q, x, y }
+    }
+    if (guess || hover) return guess
+    for (const v of there) {                           // at the rim of a hole the kept nodes don't reach, there every node of the turn is asked
+      const g = await fine(v), p = g && (place(v, g, x, y, false) || nodeAt(g, Math.round((y - v.y) * P.shrink / 16), Math.round((x - v.x) * P.shrink / 16)))
       if (p) return { v, p, x, y }
     }
     return null
@@ -125,7 +139,7 @@
     element: viewer.container,
     moveHandler: async e => {
       const q = toImage(viewer.viewport.pointFromPixel(e.position)), me = ++hover
-      const f = await find(q.x, q.y)
+      const f = await find(q.x, q.y, true)
       if (me !== hover) return
       const p = f && full(f.p)
       $('where').textContent = f ? `${title(f.v).toLowerCase()}   z ${p[0]}  y ${p[1]}  x ${p[2]}` : ''
@@ -354,7 +368,7 @@
       const p = q.map(v => (v - off) / mul)
       if (!turns.some(v => high(v, p))) return { mm: 99 }
       const near = await exact(p).catch(() => null) || await nearest(p, turns)
-      return near.length ? near[0] : { mm: 99 }
+      return near.length ? [...near, ...await pieces(p, near[0]).catch(() => [])].sort((a, b) => a.mm - b.mm)[0] : { mm: 99 }
     }
     note('Looking for that place')
     const mine = ++asked, here = await at(n), there = n[0] === n[2] ? { mm: 99 } : await at(back), turned = here.mm > 1 && there.mm < 0.3, both = there.mm <= 1
@@ -362,8 +376,8 @@
     await toPoint(...(turned ? back : n), 0, 0, turned ? 'x y z' : both ? 'z y x' : '')
     if (mine + 1 !== asked || $('card').hidden || !turned && !both) return
     const line = document.createElement('div'), b = document.createElement('button'), [now, then, q, two] = turned ? ['x y z', 'z y x', n, here] : ['z y x', 'x y z', back, there]
-    line.textContent = `Read as ${now}. As ${then}${turned ? '' : ', the order of VC3D,'} it's ${two.mm <= ON ? `on turn ${two.v.t}` : two.mm <= 1 ? 'on none of my turns' : 'far from every turn'}.`
-    if (!turned && here.mm > ON && two.mm <= ON) note(`${$('note').textContent}. As ${then} it's on turn ${two.v.t}`)
+    line.textContent = `Read as ${now}. As ${then}${turned ? '' : ', the order of VC3D,'} it's ${two.mm <= ON ? `on ${other(two.v)}` : two.mm <= 1 ? 'on none of my turns' : 'far from every turn'}.`
+    if (!turned && two.mm <= ON && two.mm < here.mm) note(`${$('note').textContent}. As ${then} it's on ${other(two.v)}`)
     b.textContent = `Read it as ${then}`
     b.onclick = () => toPoint(...q, 0, 0, then).catch(lost)
     line.className = 'order'
