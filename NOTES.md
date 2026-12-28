@@ -70,7 +70,7 @@ The grid is still too short in 1,054 places, by half a millimetre or more each a
 
 At 9 of the 13 there's a hole of 4 to 19 mm between the two sides, and it's drawn too narrow. I can't tell whether papyrus is folded away there or gone. If you measure across one of these places, use the scan coordinates.
 
-The pictures were read anew from the scan along the opened creases, 0.1% of the area. The ink there is filled in from both sides.
+The pictures were read anew from the scan along the opened creases, 0.1% of the area.
 
 ### What `second_layers/` holds
 
@@ -148,25 +148,25 @@ The Vesuvius Challenge has published 19 sheets of this scroll, each one piece of
 
 | sheet | on my turns | a turn is near | right number | right turn within 38 µm | ink, correlation | ink moved by 5 mm |
 |---|---|---|---|---|---|---|
-| `w011` | 11 to 12 | 88% | 96% | 74% | 0.42 | 0.06 |
-| `w012` | 12 to 13 | 89% | 96% | 79% | 0.65 | 0.23 |
-| `w013` | 13 to 18 | 85% | 98% | 79% | 0.55 | 0.14 |
-| `w018` | 18 to 23 | 86% | 98% | 80% | 0.57 | 0.10 |
-| `w023` | 23 to 28 | 84% | 98% | 76% | 0.60 | 0.14 |
-| `w028` | 27 to 28 | 87% | 95% | 75% | 0.69 | 0.20 |
-| `w029` | 28 to 29 | 86% | 95% | 75% | 0.69 | 0.18 |
-| `w030` | 29 to 30 | 80% | 94% | 68% | 0.62 | 0.13 |
-| `w031` | 30 to 31 | 77% | 92% | 66% | 0.68 | 0.18 |
-| `w032` | 31 to 32 | 72% | 93% | 61% | 0.59 | 0.13 |
-| `w033` | 32 to 33 | 69% | 94% | 60% | 0.64 | 0.18 |
-| `w034` | 33 to 34 | 64% | 89% | 52% | 0.56 | 0.08 |
-| `w035` | 34 to 35 | 55% | 80% | 38% | 0.46 | 0.07 |
-| `w036` | 35 to 36 | 41% | 82% | 30% | 0.64 | 0.12 |
-| `w037` | 36 to 37 | 41% | 81% | 29% | 0.63 | 0.12 |
-| `w038` | 37 to 38 | 33% | 83% | 24% | 0.55 | 0.13 |
-| `w039` | 38 to 39 | 26% | 81% | 18% | 0.74 | 0.30 |
-| `w040` | 39 to 40 | 19% | 82% | 14% | 0.76 | 0.29 |
-| `w041` | 40 to 41 | 12% | 63% | 6% | 0.59 | 0.20 |
+| `w011` | 11 to 12 | 88% | 96% | 74% | 0.59 | 0.06 |
+| `w012` | 12 to 13 | 89% | 96% | 79% | 0.78 | 0.23 |
+| `w013` | 13 to 18 | 85% | 98% | 79% | 0.84 | 0.18 |
+| `w018` | 18 to 23 | 86% | 98% | 80% | 0.89 | 0.14 |
+| `w023` | 23 to 28 | 84% | 98% | 76% | 0.84 | 0.15 |
+| `w028` | 27 to 28 | 87% | 95% | 75% | 0.83 | 0.17 |
+| `w029` | 28 to 29 | 86% | 95% | 75% | 0.84 | 0.18 |
+| `w030` | 29 to 30 | 80% | 94% | 68% | 0.83 | 0.15 |
+| `w031` | 30 to 31 | 77% | 92% | 66% | 0.85 | 0.18 |
+| `w032` | 31 to 32 | 72% | 93% | 61% | 0.81 | 0.13 |
+| `w033` | 32 to 33 | 69% | 94% | 60% | 0.82 | 0.16 |
+| `w034` | 33 to 34 | 64% | 89% | 52% | 0.80 | 0.09 |
+| `w035` | 34 to 35 | 55% | 80% | 38% | 0.77 | 0.12 |
+| `w036` | 35 to 36 | 41% | 82% | 30% | 0.84 | 0.12 |
+| `w037` | 36 to 37 | 41% | 81% | 29% | 0.81 | 0.15 |
+| `w038` | 37 to 38 | 33% | 83% | 24% | 0.70 | 0.12 |
+| `w039` | 38 to 39 | 26% | 81% | 18% | 0.85 | 0.28 |
+| `w040` | 39 to 40 | 19% | 82% | 14% | 0.87 | 0.28 |
+| `w041` | 40 to 41 | 12% | 63% | 6% | 0.77 | 0.05 |
 
 From `w035` outwards only 24% have the right turn, on the sheets inside of it 74%.
 
@@ -215,19 +215,23 @@ Unpack it from the [release](https://github.com/AndreasHad04/voluta-pherc1667/re
 
 Where the map says sure it follows the team's sheets at 97.9% of their places, where it's unsure at 92.8%. The numbers in its files are stored times `scale`, and `cell` is in voxels. `locate.py` counts the way round and `turnmap.py` the way from sheet to sheet, so they give different fractions for one point.
 
-### The ink beside the team's own
+### The ink
 
-The team has an ink map for each of its sheets, made by its own model at 2.4 µm. Mine comes from Studio at 9.6 µm. Laid on my turns the two have a correlation of 0.62 on 744 cm². It's 0.17 when I move theirs by 5 mm and 0.06 on the next turn, where it doesn't belong.
+The ink comes from [ink_canonical_2um](https://huggingface.co/scrollprize/ink_canonical_2um), the ink model of the Vesuvius Challenge. It read 62 layers of the 2.4 µm scan around every turn and every piece.
 
-Studio learned from 6 of these sheets, on the other 13 it's 0.61. Both models can be wrong at the same place, on cracks for example. In 10 random windows theirs is sharper, and mine has smears along the fibres on turns 20 and 24. This was measured before the creases were opened, the grid points and their ink are the same.
+The team has read its own sheets with the same kind of model. Laid on my turns, its maps and mine have a correlation of 0.85 on 745 cm². It's 0.18 when I move theirs by 5 mm and 0.08 on the next turn, where it doesn't belong. So my turns lie in the right layer there. It's no second opinion on the ink.
 
-The ink is what a model sees, not a reading, and no papyrologist has looked at it. About 1.6% of the area has no ink value, there the pictures show the papyrus alone.
+[Studio](https://huggingface.co/paranke/vesuvius-studio-multiscroll-cpt-20261023) by Priyank Aranke is a different public model. On the same turns, read at 9.6 µm, its ink has a correlation of 0.66 with this one, and 0.19 when I move it by 5 mm. Both can be wrong at the same place, on cracks for example.
 
-The scan has specks of masked air, and the model draws thin rings around them. I took these rings out of the pictures, that's 0.27% of the dark pixels.
+The ink is what a model sees, not a reading, and no papyrologist has looked at it. Every place with papyrus on the turns has an ink value.
 
-To read the ink yourself: the folders have the usual orientation of a segment, so in `vc_render_tifxyz` the layers run away from the core and with `--flip-normals` towards the reader. With [KALAMOS](https://github.com/AndreasHad04/kalamos) it's one line, `python -m kalamos turns/PHerc1667_t019 SCAN.zarr/2 ink.tif --shrink 4 --net S`. On turns 19 and 36 its ink and mine have a correlation of 0.70 and 0.71, and 0.35 at most when I move one by 5 mm.
+The pictures show the model's output as it is, `PHerc1667_ink.zip` in the release has it at 9.6 µm a pixel.
 
-`ink_places.csv` lists 5 windows of 24 x 24 mm where rows of ink stand out. The rhythm of rows is 5.5 to 7.2 times the average there and at most 2.9 when I turn the window by a quarter. Out of all windows turned like that only one in twenty is over 4.6.
+In 89 fields the ink is dark all over, more than half of a circle of 5 mm. That's 5% of the area, and I can hardly make out a letter there. Studio's map is dark at the same places, 51% of it inside these fields and 7% outside, so something in the scan causes it. Smeared ink or a second layer pressed on it could look like that, I don't know which. `ink_dark_fields.csv` lists them. Leave them out if you train on the ink.
+
+To read the ink yourself: the folders have the usual orientation of a segment, so in `vc_render_tifxyz` the layers run away from the core and with `--flip-normals` towards the reader. With [KALAMOS](https://github.com/AndreasHad04/kalamos) it's one line, `python -m kalamos turns/PHerc1667_t019 SCAN.zarr/2 ink.tif --shrink 4 --net S`. On turns 19 and 36 its ink and mine have a correlation of 0.73 and 0.76, and 0.25 at most when I move one by 5 mm.
+
+`ink_places.csv` lists 5 windows of 24 x 24 mm where rows of ink stand out. The rhythm of rows is 6.9 to 8.5 times the average there and at most 3.6 when I turn the window by a quarter. Out of all windows turned like that only one in twenty is over 4.6.
 
 ![A plane of the scan with the turns drawn in, jumps circled](figures/plane.jpg)
 
@@ -297,6 +301,7 @@ Thank you all, your sheets and programs showed me where mine goes wrong. If you 
 | `known_places.csv` | 42 places where a turn is wrong: these faults and 6 beside a team sheet. `mm_from_turn` is how far the place lies from the turn |
 | `joints.csv` | the 4 places that may be glued joints |
 | `ink_places.csv` | windows where rows of ink stand out, with the middle in the mesh and in the scan |
+| `ink_dark_fields.csv` | fields where the ink is dark all over, with size and the dark share of both ink maps |
 | `team_sheets.csv` | the team's sheets beside my numbers. Places are every third row and column of their meshes |
 | `locate.py`, `centre.csv` | which turns a segment lies on (`python locate.py turns my_segment`) or a point (`python locate.py turns 19839 2769 5630`), and the centre line it uses, which a program of mine found in the scan |
 | `turnmap.py` | reads the number map from the [release](https://github.com/AndreasHad04/voluta-pherc1667/releases/latest) |
@@ -304,6 +309,6 @@ Thank you all, your sheets and programs showed me where mine goes wrong. If you 
 ## Licence and credits
 
 Scripts are MIT. Meshes, the number map and pictures are CC BY-NC 4.0, because they come from the scans of the Vesuvius Challenge.
-Scan and published sheets: Vesuvius Challenge and EduceLab. Winding model v3: Sean Johnson and the team. Ink model: Priyank Aranke (Studio). Viewer: OpenSeadragon.
+Scan and published sheets: Vesuvius Challenge and EduceLab. Winding model v3: Sean Johnson and the team. Ink model: Vesuvius Challenge (ink_canonical_2um, MIT). Viewer: OpenSeadragon.
 
 This work was supported by computing time awarded on the Aphroditi infrastructure of the High Performance Computing and AI Facility of The Cyprus Institute under project ID 423.

@@ -11,7 +11,7 @@ This page goes with my first passes over PHerc. 139, 332, 842, 1451, 1667 and Pa
 5. **Holes and air.** Over a hole a turn runs on when both sides have its number, and the place is marked. What runs through air goes out. The wall of the scroll's case has no fibres and goes out too, on PHerc. 1667 all along the edge. That isn't done yet on the older five.
 6. **Cuts.** From one node to the next a turn should run along the layers of the scan, so the way across them is measured at each step. The direction of the layers comes from the structure tensor of the scan at both ends, so from where the grey values change most. The model that made the count isn't asked. A sheet with its gap is 8 to 10 voxels thick. So it's cut where the way across is 10 voxels or more, or 9 over a missing node. That's at 9.4 to 9.6 µm a voxel. For PHerc. 842 at 7.9 µm it's 12 and 11.
 7. **Weighing.** Two sheets without a gap look like one to the model. So the grey values above air are summed up from one sheet to the next, averaged along the sheet and compared with the weight of one. On Paris 4 that helps to make the first numbers, on PHerc. 1667 it's a check after the count. There my first count took what looks like a glued joint for a turn. The team's sheets showed it, the place weighs 1.7 times as much as the turns around it, and that turn went out.
-8. **Ink.** A public ink model reads the layers around each turn. For Paris 4 it's the ink volume of the Vesuvius Challenge.
+8. **Ink.** A public ink model reads the layers around each turn. For PHerc. 1667 it's the Vesuvius Challenge's ink_canonical_2um, for Paris 4 its ink volume, for the others Studio by Priyank Aranke.
 
 ## How often it fails
 
@@ -48,4 +48,4 @@ Every NOTES.md lists the files of its own scroll.
 - A sheet that's missed everywhere shifts every number outside of it, and no line shows that. Only other people's lines and sheets do.
 - The ink model also marks some fibres and cracks.
 
-The code follows under MIT in January 2027. Thanks to the Vesuvius Challenge, to Sean Johnson and the team for the winding model and to Priyank Aranke for the Studio ink model.
+The code follows under MIT in January 2027. Thanks to the Vesuvius Challenge, to Sean Johnson and the team for the winding model and to Priyank Aranke for Studio.
