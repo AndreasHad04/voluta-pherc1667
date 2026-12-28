@@ -1,5 +1,6 @@
 """locate.py turns Z Y X          which turn passes through a point of the scan, and where on its mesh
 locate.py turns SEGMENT_FOLDER  which turns a tifxyz segment of yours lies on
+locate.py second_layers Z Y X  the same for the smaller pieces
 locate.py turns SEGMENT_FOLDER --csv numbers.csv   the same for every node: row, column, turn, winding number, distance, distance of the next turn
 
 Coordinates are full resolution voxels of the 2.399 um volume 20251217075048. Multiply points taken from level 2 of it by 4 yourself. VC3D shows x, y, z, here it's z, y, x.
@@ -95,7 +96,7 @@ def main():
         p, rc = q[ok], np.argwhere(ok)
         if not a.csv:
             p = p[np.random.default_rng(0).permutation(len(p))[:a.samples]]
-    D, A, T, E = [], [], [], []
+    D, A, T, E, N = [], [], [], [], []
     if not a.turns.is_dir():
         raise SystemExit(f'{a.turns}: no such folder')
     for f in sorted(x.parent for x in a.turns.glob('*/meta.json')):
@@ -104,7 +105,7 @@ def main():
         if ((p >= lo - 240) & (p <= hi + 240)).all(1).any():
             q0, ok0 = load(f)
             d, at = near(q0, ok0, p, 240 if point else a.far + 72)
-            D.append(d.astype(np.float32)), A.append(at.astype(np.float32)), T.append(m['turn']), E.append(part(q0, ok0, at[:, 1]).astype(np.float32))
+            D.append(d.astype(np.float32)), A.append(at.astype(np.float32)), T.append(m['turn']), N.append(f.name), E.append(part(q0, ok0, at[:, 1]).astype(np.float32))
     if not T:
         raise SystemExit('no turn reaches that place')
     D, A, T, E = np.array(D), np.array(A), np.array(T), np.array(E)
@@ -113,7 +114,7 @@ def main():
         print('at z {} y {} x {}:'.format(*a.what), 'on this turn' if d <= .08 else 'on none of my turns, the nearest:' if np.isfinite(d) else f'no turn within {240 * UM / 1000:.2f} mm')
         for k in np.argsort(D[:, 0])[:3]:
             if np.isfinite(D[k, 0]):
-                print(f'turn {T[k]:3d}  winding {runs_on(T[k], p, E[k])[0]:6.2f}  {D[k, 0] * UM / 1000:6.3f} mm away  mesh PHerc1667_t{T[k]:03d}  row {A[k, 0, 0]:.0f}  column {A[k, 0, 1]:.0f}')
+                print(f'turn {T[k]:3d}  winding {runs_on(T[k], p, E[k])[0]:6.2f}  {D[k, 0] * UM / 1000:6.3f} mm away  mesh {N[k]}  row {A[k, 0, 0]:.0f}  column {A[k, 0, 1]:.0f}')
         return
     k = D.argmin(0)
     on = D.min(0) <= a.far

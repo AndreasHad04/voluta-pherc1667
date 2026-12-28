@@ -174,7 +174,7 @@ From `w035` outwards only 24% have the right turn, on the sheets inside of it 74
 
 ### 20 random windows
 
-The seed (2129) was written down first, then 20 windows of 5 x 5 mm were drawn over all turns and heights. They were checked line by line by a general image model, no person did that. It took two passes, and the second one didn't get the list of the first.
+The seed (2129) was written down first, then 20 windows of 5 x 5 mm were drawn over all turns and heights. Every line in them was followed on the enlarged scan, [METHOD.md](METHOD.md) says how. It took two passes, and the second one didn't get the list of the first.
 
 Then 129 places were judged again by two fresh passes: the 81 from before, 10 from search programs, 30 random ones and 8 jumps put in on purpose. A fault is a place that at least one of these two calls one.
 
@@ -224,6 +224,8 @@ Studio learned from 6 of these sheets, on the other 13 it's 0.61. Both models ca
 The ink is what a model sees, not a reading, and no papyrologist has looked at it. About 1.6% of the area has no ink value, there the pictures show the papyrus alone.
 
 The scan has specks of masked air, and the model draws thin rings around them. I took these rings out of the pictures, that's 0.27% of the dark pixels.
+
+To read the ink yourself: the folders have the usual orientation of a segment, so in `vc_render_tifxyz` the layers run away from the core and with `--flip-normals` towards the reader. With [KALAMOS](https://github.com/AndreasHad04/kalamos) it's one line, `python -m kalamos turns/PHerc1667_t019 SCAN.zarr/2 ink.tif --shrink 4 --net S`. On turns 19 and 36 its ink and mine have a correlation of 0.70 and 0.71, and 0.35 at most when I move one by 5 mm.
 
 `ink_places.csv` lists 5 windows of 24 x 24 mm where rows of ink stand out. The rhythm of rows is 5.5 to 7.2 times the average there and at most 2.9 when I turn the window by a quarter. Out of all windows turned like that only one in twenty is over 4.6.
 
@@ -303,3 +305,5 @@ Thank you all, your sheets and programs showed me where mine goes wrong. If you 
 
 Scripts are MIT. Meshes, the number map and pictures are CC BY-NC 4.0, because they come from the scans of the Vesuvius Challenge.
 Scan and published sheets: Vesuvius Challenge and EduceLab. Winding model v3: Sean Johnson and the team. Ink model: Priyank Aranke (Studio). Viewer: OpenSeadragon.
+
+This work was supported by computing time awarded on the Aphroditi infrastructure of the High Performance Computing and AI Facility of The Cyprus Institute under project ID 423.
