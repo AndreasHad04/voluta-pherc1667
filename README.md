@@ -14,7 +14,7 @@ This is a first pass over Scroll 4 from the public 2.4 µm scan (volume 20251217
 
 ## Use a turn
 
-I made it for people who fit or check a numbering. Each turn is a folder in `turns/`, as tifxyz for VC3D. Every point has a turn number, and `mark.tif` says when not to trust it: 1 papyrus is near, 2 over a hole, 3 stretched, 4 the number may be wrong. Leave out 2 to 4 and you keep 87% of the area (there's a zip with only mark 1), but it helps little: beside the team's sheets 96% of the points with mark 1 are right and 87% with mark 4.
+I made it for people who fit or check a numbering. Each turn is a folder in `turns/`, as tifxyz for VC3D. Every point has a turn number, and `mark.tif` says when not to trust it: 1 papyrus is near, 2 over a hole, 3 stretched, 4 the number may be wrong. Leave out 2 to 4 and you keep 87% of the area, there's a zip for that. It's only a small help: beside the team's sheets 96% of the points with mark 1 are right and 87% with mark 4.
 
 `locate.py` tells on which turns your segment lies, and `turnmap.py` where your numbers and mine part.
 
