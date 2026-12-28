@@ -332,19 +332,20 @@
     note(order ? `Read as ${order}. ${said.note}` : said.note)
   }
   async function typed(n) {                            // the page asks for z y x, VC3D shows x y z. Inside a scroll both can lie near a sheet, so the other reading is always offered
-    const back = [...n].reverse(), far = async q => {
+    const back = [...n].reverse(), at = async q => {
       const p = q.map(v => (v - off) / mul)
-      if (!turns.some(v => high(v, p))) return 99
+      if (!turns.some(v => high(v, p))) return { mm: 99 }
       const near = await exact(p).catch(() => null) || await nearest(p, turns)
-      return near.length ? near[0].mm : 99
+      return near.length ? near[0] : { mm: 99 }
     }
     note('Looking for that place')
-    const mine = ++asked, here = await far(n), there = n[0] === n[2] ? 99 : await far(back), turned = here > ON && there <= ON || here > 1 && there < 0.3, both = there <= 1
+    const mine = ++asked, here = await at(n), there = n[0] === n[2] ? { mm: 99 } : await at(back), turned = here.mm > 1 && there.mm < 0.3, both = there.mm <= 1
     if (mine !== asked) return
     await toPoint(...(turned ? back : n), 0, 0, turned ? 'x y z' : both ? 'z y x' : '')
     if (mine + 1 !== asked || $('card').hidden || !turned && !both) return
-    const line = document.createElement('div'), b = document.createElement('button'), [now, then, q] = turned ? ['x y z', 'z y x', n] : ['z y x', 'x y z', back]
-    line.textContent = `Read as ${now}. ${turned ? 'In the order of this page' : 'In the order of VC3D'} it's another place.`
+    const line = document.createElement('div'), b = document.createElement('button'), [now, then, q, two] = turned ? ['x y z', 'z y x', n, here] : ['z y x', 'x y z', back, there]
+    line.textContent = `Read as ${now}. As ${then}${turned ? '' : ', the order of VC3D,'} it's ${two.mm <= ON ? `on turn ${two.v.t}` : two.mm <= 1 ? 'on none of my turns' : 'far from every turn'}.`
+    if (!turned && here.mm > ON && two.mm <= ON) note(`${$('note').textContent}. As ${then} it's on turn ${two.v.t}`)
     b.textContent = `Read it as ${then}`
     b.onclick = () => toPoint(...q, 0, 0, then).catch(lost)
     line.className = 'order'
