@@ -95,7 +95,8 @@ def main():
         raise SystemExit('no turn reaches that place')
     D, A, T = np.array(D), np.array(A), np.array(T)
     if point:
-        print('at z {} y {} x {}:'.format(*a.what), '' if np.isfinite(D).any() else f'no turn within {240 * UM / 1000:.2f} mm')
+        d = D.min() * UM / 1000
+        print('at z {} y {} x {}:'.format(*a.what), 'on this turn' if d <= .08 else 'on none of my turns, the nearest:' if np.isfinite(d) else f'no turn within {240 * UM / 1000:.2f} mm')
         for k in np.argsort(D[:, 0])[:3]:
             if np.isfinite(D[k, 0]):
                 print(f'turn {T[k]:3d}  winding {winding(T[k], p)[0]:6.2f}  {D[k, 0] * UM / 1000:6.3f} mm away  mesh PHerc1667_t{T[k]:03d}  row {A[k, 0, 0]:.0f}  column {A[k, 0, 1]:.0f}')

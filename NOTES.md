@@ -1,6 +1,6 @@
 # Notes on VOLUTA PHerc. 1667
 
-A program made this first pass. 25.1% of the papyrus is on none of my turns, and in places a turn jumps to the sheet next to it. The marks show only a part of that, so look at the scan before you build on a spot.
+A program made this first pass. 25 to 27% of the papyrus is on none of my turns, and in places a turn jumps to the sheet next to it. The marks show only a part of that, so look at the scan before you build on a spot.
 
 The [README](README.md) is the short version, [METHOD.md](METHOD.md) says how my scrolls are made. A plane is a z in voxels of the 2.399 µm scan 20251217075048, a place is z, y, x.
 
@@ -24,7 +24,7 @@ The [README](README.md) is the short version, [METHOD.md](METHOD.md) says how my
 | area | 1,039 cm², or 992 cm² when only squares with all four corners count |
 | height | 8.4 cm, planes 1,935 to 36,819, a high z is the bottom of the scroll |
 | length | 1.6 m side by side, 1.8 m on the strip with the gaps between the turns |
-| holes | 1.6 m times 8.4 cm would be 1,364 cm², so 24% of it is holes |
+| holes | a strip of that length and height would have 1,364 cm², so 24% of it is holes |
 | smaller pieces | 45 in `second_layers/` with 9.2 cm² |
 
 Of turn 1 only a scrap held together, so the first one here is turn 2. From 11 to 41 my numbers are the ones in the names of the team's sheets. You see every turn upright from the written side, with its outer end on the left.
@@ -62,11 +62,13 @@ Where the sheet is creased or crushed, some of it has no grid points. When my pr
 
 A second step moves the two sides apart by whole grid steps until the gap is as wide as in the scan. Pieces of `second_layers/` that fit went into these gaps, 12.0 cm² in all. No grid point changed its place in the scan.
 
-After that some neighbours in the grid were more than 8 grid steps apart in the scan. I took 77 of the 4.4 million points out there, so that no surface runs across a gap.
+After that some neighbours in the grid were more than 8 grid steps apart in the scan. I took 77 of the 4.4 million points out there, so that no two neighbours in the grid are more than 1.2 mm apart. 4,209,133 squares still have an edge over 0.0 mm, and all but 3479199 of them touch a mark.
 
 The gaps were up to 4.9 mm high in the crushed core. In the smaller band they were up to 1.5 mm. On turns 22 to 36 they were 1 to 2.7 mm, mostly between planes 26,400 and 30,000.
 
-5.4 cm² is still hidden, in 1,026 places where the grid is more than half a millimetre too short. `creases.csv` lists the 18 of them that are at least 2 mm wide and 1 mm deep, 1.5 cm² together. 14 of them lie on turns 29 to 40. If you measure across one of these, use the scan coordinates.
+The grid is still too short in 1,026 places, by half a millimetre or more each and 5.4 cm² in all. `creases.csv` lists the 18 of them that are at least 2 mm wide and 1 mm deep, 1.5 cm² together. 14 of them lie on turns 29 to 40.
+
+At 13 of the 18 there's a hole of 4 to 36 mm between the two sides, and it's drawn too narrow. I can't tell whether papyrus is folded away there or gone. If you measure across one of these places, use the scan coordinates.
 
 The pictures were read anew from the scan along the opened creases, 0.1% of the area. The ink there is filled in from both sides.
 
@@ -93,6 +95,8 @@ At 72% of the places where a sheet of the team tells, their number is right. For
 
 Mark 1 doesn't say that the point lies on papyrus. On 16 planes 96% of these points have papyrus within 38 µm and 80% within 19 µm. Papyrus is a grey value above 82 of 255 there. 6% of the points lie in runs of 0.3 mm or more that stay beside all papyrus.
 
+Beside the team's sheets my number is right at 96% of the points with mark 1 and at 84% with mark 4. When every sheet counts the same it's 91% and 75%. So leaving out the marks helps only a little, and most of what is orange has the right number.
+
 Mark 4 lies where the winding model contradicts the number, beside a cut, and where the surface slants across the layers. It also lies on every piece that came back, on the whole of turn 2, and where another unrolling of this scroll has another number.
 
 ### By height
@@ -110,7 +114,7 @@ Mark 4 lies where the winding model contradicts the number, beside a cut, and wh
 | 30,600 to 34,300 | 31% | 70% | 93% | 2% | 4% |
 | 34,300 to 38,000 | 32% | 49% | 89% | 4% | 4% |
 
-The papyrus was measured on 16 planes, one drawn at random in every sixteenth of the height, and 27% of it has no turn. It's 19 to 29% between planes 9,300 and 24,500, 30 to 35% from plane 27,700 down and 38% at plane 7,955 in the crushed band. On 16 other planes it's 25.1%, that's the number at the top. A missed sheet that touches one of mine counts as found, so it can be more.
+The papyrus was measured on 16 planes, one drawn at random in every sixteenth of the height, and 27% of it has no turn. It's 19 to 29% between planes 9,300 and 24,500, 30 to 35% from plane 27,700 down and 38% at plane 7,955 in the crushed band. On 16 other planes it's 25.1%, so I say 25 to 27%. A missed sheet that touches one of mine counts as found, so it can be more.
 
 Further out the numbers are weakest on turns 37 to 41 between planes 8,900 and 22,900. Only 13% of the team's points have a turn of mine near there, and 65% of those have the right number.
 
@@ -177,17 +181,17 @@ Then 129 places were judged again by two fresh passes: the 81 from before, 10 fr
 
 So a turn jumps every 2.2 cm on turns 2 to 10 and every 6.0 cm further out. By chance alone that many faults on turns 2 to 10 would come about once in 90 draws. 28 are jumps to another sheet and 8 are folds cut short. Both passes agree on 20, and 14 have no mark. No random place was called a fault, and each pass found 7 of the 8 planted jumps.
 
-Some faults were missed. A simulation gives about 50 jumps and cut folds on these lines, one every 3 cm or so, and 32 to 101 in nine of ten runs. The lines were followed before the creases were opened, their grid points are the same ones. The cm in the table are measured from the meshes, the count itself had 168 cm.
+Some faults were missed. A simulation gives about 50 jumps and cut folds on these lines, one every 3 cm or so, and 32 to 101 in nine of ten runs. In a run a place counts with a chance of 95% when both fresh passes call it a fault, and of 50% when one does. So a run can end below the 36. The search programs hit only one in 6 of the listed faults, so the 3 new ones they found stand for about 19 that were missed. The lines were followed before the creases were opened, their grid points are the same ones. The cm in the table are measured from the meshes, the count itself had 168 cm.
 
 The README shows one of these faults (turn 24, plane 26,970) and a piece of turn 25 (plane 16,653).
 
 ### Two other unrollings
 
-[Forrest](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1667/segments/max-unroll-20261227/) unrolled this scroll too. Where his surface and mine meet (1,023 cm²) the number is the same on 95.7% of the area. `where_two_part.csv` lists the 527 areas of 1 mm² and more where they part, 20 cm² together, and all of them have mark 4. Another 24 cm² are smaller spots that aren't listed.
+[Forrest](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1667/segments/max-unroll-20261227/) unrolled this scroll too. Where his surface and mine meet (1,023 cm²) the number is the same on 95.7% of the area. He uses the same winding model, and two programs that read one model can make the same mistake at the same place. So this shows that the counting is stable and not that it's right. `where_two_part.csv` lists the 527 areas of 1 mm² and more where they part, 20 cm² together, and all of them have mark 4. Another 24 cm² are smaller spots that aren't listed.
 
 The team's sheets agree with my number on 2.9 cm² of these areas and with his on 3.4 cm². On 13.6 cm² they can't tell.
 
-[scrollturns](https://github.com/NikhilGogu/scrollturns) by NikhilGogu has more area than mine, 1,158 cm². Its page gives 63% for the right turn within 38 µm on the same sheets, measured in its own way. It also says that its turns `w017` and `w018` are one turn of papyrus. As I read it that's the place of my glued joint, and the best support for it that doesn't come from me. Thank you.
+[scrollturns](https://github.com/NikhilGogu/scrollturns) by NikhilGogu has more area than mine, 1,158 cm². Its page gives 63% for the right turn within 38 µm on the same sheets, measured in its own way. Its [page on other rolls](https://github.com/NikhilGogu/scrollturns/blob/main/evaluation/OTHER_ROLLS.md) says that "a second layer lies on the sheet at all heights" where its count has one turn too many, at `w017`. As I read it that's the place of my glued joint, and the best support for it that doesn't come from me. Thank you.
 
 ### The number map
 
@@ -213,13 +217,17 @@ Studio learned from 6 of these sheets, on the other 13 it's 0.61. Both models ca
 
 The ink is what a model sees, not a reading, and no papyrologist has looked at it. About 1.6% of the area has no ink value, there the pictures show the papyrus alone.
 
+The scan has specks of masked air, and the model draws thin rings around them. I took these rings out of the pictures, that's 0.27% of the dark pixels.
+
+`ink_places.csv` lists 5 windows of 24 x 24 mm where rows of ink stand out. The rhythm of rows is 5.5 to 7.2 times the average there and at most 2.9 when I turn the window by a quarter. Out of all windows turned like that only one in twenty is over 4.6.
+
 ![A plane of the scan with the turns drawn in, jumps circled](figures/plane.jpg)
 
 *Plane 20,162, right with the turns drawn in, and 5.4 mm of it from near. In the 11 circles a line cuts off a fold (4), steps to another strand (2) or runs beside the papyrus (5), and only 1 has a mark.*
 
 ## The glued joint
 
-On turn 17 the scan holds 1.7 times the papyrus of the turns around it. The new sheet begins with a free edge on the outer side of the old one, and for 15 to 18 mm both lie on each other. That was counted at five planes from 9,365 to 18,229. It looks like two papyrus sheets that are glued together.
+On turn 17 the scan holds 1.7 times the papyrus of the turns around it. The new sheet begins with a free edge on the outer side of the old one, and for 15 to 18 mm both lie on each other. That was counted at five planes from 9,365 to 18,229, all in the upper half of the scroll. Further down I can't tell where the old sheet ends. It looks like two papyrus sheets that are glued together.
 
 The sheet nearer the core lies on top, seen from the written side. So it's right over left, and in most Greek rolls it's left over right. I'd be glad if a papyrologist had a look.
 
@@ -274,12 +282,13 @@ Thank you all, your sheets and programs showed me where mine goes wrong. If you 
 | `turns.csv` | area, planes and marks of every turn |
 | `core_by_height.csv` | turns 2 to 16 in steps of 500 planes: percent of a whole turn that is there, percent that came back, percent in `second_layers/` |
 | `by_height.csv` | the table by height, with the planes that were measured |
-| `creases.csv` | creases that are still closed: `turn`, `missing_in` (height or length), `wide_mm` (how long the crease is), `hidden_mm` and `hidden_mm_most` (papyrus hidden between its sides, in the middle and at most), `hidden_cm2`, one side in the scan (`z`, `y`, `x`) and in the mesh (`row`, `column`), the other side with a 2 behind the name |
+| `creases.csv` | places where the grid is still too short: `turn`, `missing_in` (height or length), `wide_mm` (how long the place is), `hidden_mm` and `hidden_mm_most` (what's missing between its sides, in the middle and at most), `hidden_cm2`, `hole_mm` (how far the two sides are apart on the grid, with no point between them), one side in the scan (`z`, `y`, `x`) and in the mesh (`row`, `column`), the other side with a 2 behind the name |
 | `where_two_part.csv` | areas where Forrest's unrolling has another number: `number_here`, `number_there`, area, a point in the middle, planes, rows and columns, and how many points of the team's sheets speak for each number |
 | `windows.csv` | the random windows: plane, edges, faults, and cm of line on the three groups of turns |
 | `by_lot.csv` | the 36 faults in them with place, row and column. `found_in_pass` is the pass that calls it a fault, `marked` says if a mark lies within 0.15 mm |
 | `known_places.csv` | 42 places where a turn is wrong: these faults and 6 beside a team sheet. `mm_from_turn` is how far the place lies from the turn |
 | `joints.csv` | the 5 places that may be glued joints |
+| `ink_places.csv` | windows where rows of ink stand out, with the middle in the mesh and in the scan |
 | `team_sheets.csv` | the team's sheets beside my numbers. Places are every third row and column of their meshes |
 | `locate.py`, `centre.csv` | which turns a segment lies on (`python locate.py turns my_segment`) or a point (`python locate.py turns 19839 2769 5630`), and the centre line it uses |
 | `turnmap.py` | reads the number map from the [release](https://github.com/AndreasHad04/voluta-pherc1667/releases/latest) |
