@@ -339,10 +339,10 @@
       return near.length ? near[0].mm : 99
     }
     note('Looking for that place')
-    const mine = ++asked, turned = await far(n) > 1 && await far(back) < 0.3
+    const mine = ++asked, here = await far(n), there = n[0] === n[2] ? 99 : await far(back), turned = here > ON && there <= ON || here > 1 && there < 0.3, both = there <= 1
     if (mine !== asked) return
-    await toPoint(...(turned ? back : n), 0, 0, turned ? 'x y z' : '')
-    if (mine + 1 !== asked || n[0] === n[2] || $('card').hidden || !turned && await far(back).catch(() => 99) > 1 || mine + 1 !== asked) return
+    await toPoint(...(turned ? back : n), 0, 0, turned ? 'x y z' : both ? 'z y x' : '')
+    if (mine + 1 !== asked || $('card').hidden || !turned && !both) return
     const line = document.createElement('div'), b = document.createElement('button'), [now, then, q] = turned ? ['x y z', 'z y x', n] : ['z y x', 'x y z', back]
     line.textContent = `Read as ${now}. ${turned ? 'In the order of this page' : 'In the order of VC3D'} it's another place.`
     b.textContent = `Read it as ${then}`
