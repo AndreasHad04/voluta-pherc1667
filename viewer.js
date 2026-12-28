@@ -249,7 +249,7 @@
       if (near.length && far * VOXEL > near[0].mm + ON) break
       const v = byNumber[t], g = v && await whole(v), q = g && closest(g, p)
       if (!q) return null
-      near.push({ v, ...q, node: [Math.round(q.i), Math.round(q.j)], doubt: g.mark[Math.round(q.i) * g.n + Math.round(q.j)] === 4 })
+      near.push({ v, ...q, node: [Math.round(q.i), Math.round(q.j)], mark: g.mark[Math.round(q.i) * g.n + Math.round(q.j)], doubt: g.mark[Math.round(q.i) * g.n + Math.round(q.j)] === 4 })
       near.sort((a, b) => a.mm - b.mm)
     }
     Object.assign(near[0], onStrip(near[0].v, { step: 16 }, near[0]))      // the strip has the nodes of the mesh
@@ -289,11 +289,12 @@
     return { note: (on ? head + (next && `, ${next}`) : `${head}. ${away}`) + (doubt ? ', the number is in doubt here' : '') + (!sure ? '. locate.py in the repository is exact' : ''), head, lines }
   }
   let asked = 0
-  async function toPoint(z, y, x, zoom, name, turned) {
+  async function toPoint(z, y, x, zoom, name, order, rough) {
     const me = ++asked, p = [z, y, x].map(v => (v - off) / mul), want = [...turns, ...extra].filter(v => v.name.replace(/^t0*/, '') === String(name))
     if (!turns.some(v => high(v, p))) return note('No sheet at that height')
     note('Looking for that place')
     let near = want.length ? await nearest(p, want) : [], sure = near.length > 0 && near[0].mm <= ON      // a link names its turn
+    if (rough && !sure && near.length && near[0].mm < 1.5) return toPoint(...full(near[0].p), zoom, name)      // a rough place of that turn
     if (!sure) {
       near = await exact(p).catch(() => null)
       sure = !!near
@@ -302,27 +303,44 @@
     }
     const [f, g] = near, said = words(f, g, sure, await doubtful(f).catch(() => false))
     if (me !== asked) return
+    if (f.mm <= ON && f.mark === 2) said.lines.push('The sheet has a hole here, the surface only bridges it.')
+    if (f.mm <= ON && f.mark === 3) said.lines.push('The sheet is stretched here on the flat picture.')
     if (f.v.name.length > 4) await seconds(true)
     viewer.viewport.zoomTo(zoom || scan.imageToViewportZoom(1), null, true)
     viewer.viewport.panTo(toView(f.x, f.y), true)
     show({ ...f, ...said })
-    note(turned ? 'Read as x y z. ' + said.note : said.note)
+    note(order ? `Read as ${order}. ${said.note}` : said.note)
   }
-  async function turnedOrder(z, y, x) {                  // VC3D shows x y z: when a place lies off every turn, the other order is tried
-    const far = async q => {
+  async function typed(n) {                            // the page asks for z y x, VC3D shows x y z. Inside a scroll both can lie near a sheet, so the other reading is always offered
+    const back = [...n].reverse(), far = async q => {
       const p = q.map(v => (v - off) / mul)
       if (!turns.some(v => high(v, p))) return 99
       const near = await exact(p).catch(() => null) || await nearest(p, turns)
       return near.length ? near[0].mm : 99
     }
     note('Looking for that place')
-    return await far([z, y, x]) > 1 && await far([x, y, z]) < 0.3
+    const mine = ++asked, turned = await far(n) > 1 && await far(back) < 0.3
+    if (mine !== asked) return
+    await toPoint(...(turned ? back : n), 0, 0, turned ? 'x y z' : '')
+    if (mine + 1 !== asked || n[0] === n[2] || $('card').hidden || !turned && await far(back) > 1 || mine + 1 !== asked) return
+    const line = document.createElement('div'), b = document.createElement('button'), [now, then, q] = turned ? ['x y z', 'z y x', n] : ['z y x', 'x y z', back]
+    line.textContent = `Read as ${now}. ${turned ? 'In the order of this page' : 'In the order of VC3D'} it's another place.`
+    b.textContent = `Read it as ${then}`
+    b.onclick = () => toPoint(...q, 0, 0, then)
+    line.className = 'order'
+    $('card').querySelector('button').before(line)
+    $('card').append(b)
+  }
+  function threeNumbers(s) {                           // 18550 8397 7716, or 18,550 8,397 7,716
+    const w = s.replace(/[()[\]]/g, ' ').trim().split(/[\s;]+|,\s+/).map(q => q.replace(/,$/, '')).filter(Boolean)
+    const thousands = w.length > 1 && w.every(q => /^\d{1,3}(,\d{3})+(\.\d+)?$|^\d+(\.\d+)?$/.test(q))
+    return ((thousands ? w.join(' ').replace(/,/g, '') : s).match(/\d+(\.\d+)?/g) || []).map(Number)
   }
   $('tools').addEventListener('submit', e => {
     e.preventDefault()
-    const n = ($('goto').value.match(/\d+(\.\d+)?/g) || []).map(Number)
+    const n = threeNumbers($('goto').value)
     if (n.length === 1) toTurn(n[0])
-    else if (n.length === 3) turnedOrder(...n).then(turned => toPoint(...(turned ? n.reverse() : n), 0, 0, turned))
+    else if (n.length === 3) typed(n)
     else note('A turn number, or z y x')
   })
 
@@ -409,7 +427,7 @@
     $('ink').value = h.get('ink')
     layers()
   }
-  if (h.has('z')) toPoint(+h.get('z'), +h.get('y'), +h.get('x'), +h.get('zoom') || 0, h.get('turn') || 0)
+  if (h.has('z')) toPoint(+h.get('z'), +h.get('y'), +h.get('x'), +h.get('zoom') || 0, h.get('turn') || 0, '', h.has('about'))
   else if (h.has('turn')) toTurn(+h.get('turn'))
   else {                                               // open on the whole strip, then fly down to a page of it
     const v = viewer.viewport, s = [v.zoomSpring, v.centerSpringX, v.centerSpringY], w = P.open
