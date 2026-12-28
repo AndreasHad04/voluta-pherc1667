@@ -13,15 +13,21 @@
    6562.125
   ],
   [
-   12538.75,
+   12476.25,
    11432.125,
    29592.125
   ]
  ],
- "area_cm2": 1.1,
+ "area_cm2": 0.76,
  "scroll": "PHerc1667",
  "volume": "20251217075048",
  "voxel_um": 2.399,
  "turn": 31,
- "layer": "b"
+ "layer": "b",
+ "marks": {
+  "1": "papyrus is near",
+  "2": "over a hole",
+  "3": "stretched",
+  "4": "the number may be wrong"
+ }
 }

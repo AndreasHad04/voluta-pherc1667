@@ -9,8 +9,8 @@
  "bbox": [
   [
    7030.375,
-   5200.0,
-   14304.625
+   5274.125,
+   14353.75
   ],
   [
    7551.0,
@@ -18,10 +18,16 @@
    14709.375
   ]
  ],
- "area_cm2": 0.05,
+ "area_cm2": 0.04,
  "scroll": "PHerc1667",
  "volume": "20251217075048",
  "voxel_um": 2.399,
  "turn": 20,
- "layer": "c"
+ "layer": "c",
+ "marks": {
+  "1": "papyrus is near",
+  "2": "over a hole",
+  "3": "stretched",
+  "4": "the number may be wrong"
+ }
 }

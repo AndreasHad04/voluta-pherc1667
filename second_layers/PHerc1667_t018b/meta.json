@@ -23,5 +23,11 @@
  "volume": "20251217075048",
  "voxel_um": 2.399,
  "turn": 18,
- "layer": "b"
+ "layer": "b",
+ "marks": {
+  "1": "papyrus is near",
+  "2": "over a hole",
+  "3": "stretched",
+  "4": "the number may be wrong"
+ }
 }
