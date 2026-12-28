@@ -7,11 +7,11 @@
 
 This is a first pass over Scroll 4 from the public 2.4 µm scan (volume 20251217075048, places are z, y, x in its voxels). My program uses two public models, winding model v3 by Sean Johnson and the team for the sheets and Studio by Priyank Aranke for the ink. No sheet was traced by hand. It's 41 turns with 1,023 cm² (977 by full squares). Side by side they're 1.6 m long, laid flat up to 9.6 cm high, and 28% of that is holes.
 
-25 to 28% of the papyrus is on none of my turns, that means none within 77 µm. With a stricter limit of 50 µm it's 42 to 44%. In many places a turn jumps to the sheet next to it, so look at the scan first.
+25 to 28% of the papyrus is on none of my turns (none within 77 µm). With a stricter limit of 50 µm it's 42 to 44%. In many places a turn jumps to the sheet next to it, so look at the scan first.
 
 ## Use a turn
 
-I put every turn into its own folder in `turns/`, as tifxyz for VC3D. The surface lies about 24 µm from the middle of the sheet towards the core, close to the written side. The clearest rows of ink are on turns 18, 19, 23, 31 and 36, `ink_places.csv` has the places.
+I made it for people who fit or check a numbering of this scroll. Every point has a turn number and a mark that says when not to trust it. Each turn is a folder in `turns/`, as tifxyz for VC3D. The surface lies about 24 µm from the middle of the sheet towards the core, close to the written side. The clearest rows of ink are on turns 18, 19, 23, 31 and 36, `ink_places.csv` has the places.
 
 `mark.tif` says what stands behind a point: 1 papyrus is near, 2 over a hole, 3 stretched, 4 the number may be wrong. Leave out 2 to 4 and you keep 87% of the area, but it helps only a little. Beside the team's sheets the number is right at 96% of the points with mark 1 and at 87% with mark 4. VC3D doesn't know `mark.tif`, so the [release page](https://github.com/AndreasHad04/voluta-pherc1667/releases/latest) also has a zip with only the points of mark 1.
 
@@ -19,7 +19,7 @@ I put every turn into its own folder in `turns/`, as tifxyz for VC3D. The surfac
 
 ## What's special here
 
-**A glued joint.** On turn 17, counted from the core, it looks like two papyrus sheets are glued together. I can only tell down to about the middle. My first count took the overlap for a turn, the team's sheets showed me, and scrollturns names the same place. Which of the two lies on top I can't tell yet. In most Greek rolls the left one does, so I'd be glad if a papyrologist had a look.
+**A glued joint.** On turn 17, counted from the core, it looks like two papyrus sheets are glued together, at least down to the middle. My first count took the overlap for a turn, the team's sheets showed me, and scrollturns names the same place. I can't tell yet which one lies on top.
 
 ![The glued joint on turn 17](figures/joint.jpg)
 *The new sheet is green, the old one orange.*
