@@ -252,7 +252,7 @@ Three more places have more papyrus than one sheet. They were found by weight an
 | 3 | 17 | 144.8 to 146.4 cm | 1.7 times | 6 of 8 | followed in the scan |
 | 4 | 9 | 168.5 to 169.4 cm | 1.85 times | 7 of 8 | by weight only |
 
-Weighed again on 16 other planes they have 1.6 to 2.0 times a usual sheet. A fifth place, on turn 35, had only 0.9 to 1.2 times there, so I took it off the list. Another program weighed the papyrus between every turn and the next one on 17 planes. The five pairs with the most double papyrus begin at turns 9, 20, 17, 26 and 23, all four places are among them. The team's sheets run through turns 17, 20 and 23 and keep my numbers there, so no turn is missing at these three. The places count from the left end of the strip, like the page does. `joints.csv` has them in the scan and in the mesh too.
+Weighed again on 16 other planes they have 1.6 to 2.0 times a usual sheet. A fifth place, on turn 35, had only 0.9 to 1.2 times there, so I took it off the list. Another program weighed the papyrus between every turn and the next one on 95 planes. The four pairs with the most double papyrus begin at turns 9, 17, 20 and 23, and that's exactly where these places are. The team's sheets run through turns 17, 20 and 23 and keep my numbers there, so no turn is missing at these three. The places count from the left end of the strip, like the page does. `joints.csv` has them in the scan and in the mesh too.
 
 ## Where the surface lies in the sheet
 
@@ -280,7 +280,7 @@ Thank you all, your sheets and programs showed me where mine goes wrong. If you 
 
 | path | content |
 |---|---|
-| `turns/` | one tifxyz a turn, a point every 64 voxels, and `mark.tif` |
+| `turns/` | one tifxyz a turn, a point every 64 voxels, and `mark.tif`. In VC3D: File, Stores, Import from Folder |
 | `second_layers/` | the 45 pieces that stay outside, `t013b` has the number of turn 13 |
 | `pictures/`, `ink/` | every turn and piece as a picture with ink, and the ink alone. Row r, column c of the mesh is pixel (4c, 4r) |
 | `glued_strips/` | the beginning of the new sheet at the joint, as mesh and picture |
