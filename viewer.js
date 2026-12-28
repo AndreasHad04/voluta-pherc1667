@@ -2,7 +2,19 @@
 (async function () {
   const REPO = 'https://github.com/AndreasHad04/voluta-pherc1667'
   const $ = id => document.getElementById(id)
-  const load = f => fetch(f).then(r => r.ok ? r.json() : null).catch(() => null)
+  const got = async (url, tries = 4) => {              // a file that did not come is asked for again
+    for (let i = 1; ; i++) {
+      try {
+        const r = await fetch(url)
+        if (r.ok || r.status === 404) return r
+        throw new Error(`${r.status} ${url}`)
+      } catch (e) {
+        if (i === tries) throw e
+        await new Promise(ok => setTimeout(ok, 300 * 3 ** (i - 1)))
+      }
+    }
+  }
+  const load = f => got(f).then(r => r.ok ? r.json() : null).catch(() => null)
   const [P, X, M] = await Promise.all(['turns.json', 'second.json', 'marks.json'].map(load))
   const mul = P.mul, off = P.off                       // the strip lies on a coarser level of the scan, people get full resolution coordinates
   const full = p => p.map(v => Math.round(v * mul + off))
@@ -41,7 +53,7 @@
   }
   for (const v of turns) label(v, v.t, 'turn')
   // places where two sheets may be glued together: a line above the strip, the same places as on the page with the slider
-  const joints = (await fetch('unroll/joints.json').then(r => r.json())).map(j => {
+  const joints = (await got('unroll/joints.json').then(r => r.json())).map(j => {
     const e = document.createElement('div'), s = document.createElement('span'), v = turns.find(t => t.t === j.turn), px = 1e4 / P.um
     e.className = 'joint'
     s.textContent = j.seen ? 'glued joint' : 'glued joint?'
@@ -62,7 +74,11 @@
   viewer.addHandler('update-viewport', labels)
 
   const nodes = {}
-  const coords = v => nodes[v.part ? `${v.name}_${v.part}` : v.name] ||= fetch(`coords/${v.part ? `${v.name}_${v.part}` : v.name}.bin`).then(r => r.arrayBuffer()).then(b => new Int16Array(b))
+  const keep = (box, key, make) => box[key] ||= make().catch(e => {      // and never remembered as missing
+    delete box[key]
+    throw e
+  })
+  const coords = v => keep(nodes, v.part ? `${v.name}_${v.part}` : v.name, () => got(`coords/${v.part ? `${v.name}_${v.part}` : v.name}.bin`).then(r => r.arrayBuffer()).then(b => new Int16Array(b)))
   const cols = v => Math.ceil(v.w * 16 / v.step)
   const rows = v => Math.ceil(v.h * 16 / v.step)
 
@@ -217,13 +233,13 @@
 
   // The finer files, where a page has them: every node of each turn, and one list of flat round patches of 16 x 16 steps that says which turns can't be near
   const unzip = async f => {
-    const r = typeof DecompressionStream === 'undefined' ? null : await fetch(f).catch(() => null)
+    const r = typeof DecompressionStream === 'undefined' ? null : await got(f)
     if (!r || !r.ok) return null
     const b = await r.arrayBuffer(), h = new Uint8Array(b, 0, 2)
     return h[0] === 0x1f && h[1] === 0x8b ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b      // some servers unpack it on the way
   }
   let patches = null, wholes = {}
-  const whole = v => wholes[v.t] ||= unzip(`fine/${v.name}.bin.gz`).then(b => {
+  const whole = v => keep(wholes, v.t, () => unzip(`fine/${v.name}.bin.gz`).then(b => {
     if (!b) return null
     const [m, n] = new Uint16Array(b, 0, 2), u = new Uint8Array(b, 4), s = m * n, c = new Int16Array(3 * s)
     for (let q = 0; q < 3; q++) {                      // z, y and x as second differences, the low bytes, then the high ones
@@ -234,9 +250,12 @@
     }
     for (let k = 0; k < s; k++) if (!u[6 * s + k]) c[3 * k] = -1
     return { c, n, m, step: 16, mark: u.slice(6 * s) }      // the mark of every node, 0 where there is none, 4 where the count is in doubt
-  })
+  }))
   async function exact(p) {                            // the same as nearest, on every node. Null on a page without the finer files
-    const b = await (patches ||= unzip('fine/patches.bin.gz').then(q => q && new Int16Array(q)))
+    const b = await (patches ||= unzip('fine/patches.bin.gz').then(q => q && new Int16Array(q)).catch(e => {
+      patches = null
+      throw e
+    }))
     if (!b) return null
     const least = new Map(), near = []
     for (let k = 0; k < b.length; k += 9) {            // turn, middle, normal times 32000, half thickness, half width
@@ -269,7 +288,7 @@
   async function doubtful(f) {                         // is the node orange in the picture of the doubtful places, one pixel to a node. The finer files have the mark itself
     if (f.doubt !== undefined) return f.doubt
     if (!M || f.v.name.length > 4) return false
-    const x = Math.round(f.x * M.scale), y = Math.round(f.y * M.scale), r = await fetch(`marks/${Math.floor(x / M.part)}.png`)
+    const x = Math.round(f.x * M.scale), y = Math.round(f.y * M.scale), r = await got(`marks/${Math.floor(x / M.part)}.png`)
     if (!r.ok) return false
     const g = document.createElement('canvas').getContext('2d')
     g.drawImage(await createImageBitmap(await r.blob(), x % M.part, y, 1, 1), 0, 0)
@@ -289,6 +308,7 @@
     return { note: (on ? head + (next && `, ${next}`) : `${head}. ${away}`) + (doubt ? ', the number is in doubt here' : '') + (!sure ? '. locate.py in the repository is exact' : ''), head, lines }
   }
   let asked = 0
+  const lost = () => note("The files for that place didn't load. Try it again")
   async function toPoint(z, y, x, zoom, name, order, rough) {
     const me = ++asked, p = [z, y, x].map(v => (v - off) / mul), want = [...turns, ...extra].filter(v => v.name.replace(/^t0*/, '') === String(name))
     if (!turns.some(v => high(v, p))) return note('No sheet at that height')
@@ -322,11 +342,11 @@
     const mine = ++asked, turned = await far(n) > 1 && await far(back) < 0.3
     if (mine !== asked) return
     await toPoint(...(turned ? back : n), 0, 0, turned ? 'x y z' : '')
-    if (mine + 1 !== asked || n[0] === n[2] || $('card').hidden || !turned && await far(back) > 1 || mine + 1 !== asked) return
+    if (mine + 1 !== asked || n[0] === n[2] || $('card').hidden || !turned && await far(back).catch(() => 99) > 1 || mine + 1 !== asked) return
     const line = document.createElement('div'), b = document.createElement('button'), [now, then, q] = turned ? ['x y z', 'z y x', n] : ['z y x', 'x y z', back]
     line.textContent = `Read as ${now}. ${turned ? 'In the order of this page' : 'In the order of VC3D'} it's another place.`
     b.textContent = `Read it as ${then}`
-    b.onclick = () => toPoint(...q, 0, 0, then)
+    b.onclick = () => toPoint(...q, 0, 0, then).catch(lost)
     line.className = 'order'
     $('card').querySelector('button').before(line)
     $('card').append(b)
@@ -340,7 +360,7 @@
     e.preventDefault()
     const n = threeNumbers($('goto').value)
     if (n.length === 1) toTurn(n[0])
-    else if (n.length === 3) typed(n)
+    else if (n.length === 3) typed(n).catch(lost)
     else note('A turn number, or z y x')
   })
 
@@ -427,7 +447,7 @@
     $('ink').value = h.get('ink')
     layers()
   }
-  if (h.has('z')) toPoint(+h.get('z'), +h.get('y'), +h.get('x'), +h.get('zoom') || 0, h.get('turn') || 0, '', h.has('about'))
+  if (h.has('z')) toPoint(+h.get('z'), +h.get('y'), +h.get('x'), +h.get('zoom') || 0, h.get('turn') || 0, '', h.has('about')).catch(lost)
   else if (h.has('turn')) toTurn(+h.get('turn'))
   else {                                               // open on the whole strip, then fly down to a page of it
     const v = viewer.viewport, s = [v.zoomSpring, v.centerSpringX, v.centerSpringY], w = P.open

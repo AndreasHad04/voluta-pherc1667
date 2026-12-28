@@ -343,7 +343,7 @@ float d1 = max(dot(N, L1), 0.), d2 = max(dot(N, L2), 0.), rim = pow(1. - max(dot
   const base = P.page || '../', finer = {};
   let scan = null, clicks = 0
   const every = t => finer[t] ||= (async () => {
-    const r = await fetch(`${base}fine/t${String(t).padStart(3, '0')}.bin.gz`);
+    const r = await get(`${base}fine/t${String(t).padStart(3, '0')}.bin.gz`, 3);
     if (!r.ok) return null
     let b = await r.arrayBuffer()
     const h = new Uint8Array(b, 0, 2)
@@ -353,7 +353,8 @@ float d1 = max(dot(N, L1), 0.), d2 = max(dot(N, L2), 0.), rim = pow(1. - max(dot
     for (let q = 0; q < 3; q++) for (let k = 0; k < s; k++) { const e = u[2 * q * s + k] | u[(2 * q + 1) * s + k] << 8, left = k % n > 0, up = k >= n, i = 3 * k + q;
     c[i] = (e >> 1 ^ -(e & 1)) + (left ? c[i - 3] : 0) + (up ? c[i - 3 * n] : 0) - (left && up ? c[i - 3 * n - 3] : 0) }
     return { c, m, n, mark: u.subarray(6 * s) }
-  })().catch(() => null)
+  })().catch(() => { delete finer[t];
+  return null })
   const exactly = async m => { const g = await every(m.turn);
   scan ||= await fetch(`${base}turns.json`).then(r => r.json()).catch(() => null)
   if (!g || !scan || g.m !== m.size[0] || g.n !== m.size[1]) return null
