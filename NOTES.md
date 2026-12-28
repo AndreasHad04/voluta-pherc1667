@@ -280,7 +280,7 @@ Besides the team, Forrest and NikhilGogu:
 - [pherc1667-88kev-alignment](https://github.com/cwklurks/pherc1667-88kev-alignment) by cwklurks has the team's surfaces on the older scan ([surfaces](https://huggingface.co/datasets/connaaa/PHerc1667-88keV-surfaces)). [VesuviusScrollAlignment](https://github.com/Paul-G2/VesuviusScrollAlignment) by Paul-G2 has a transform for it.
 - [vesuvius-wraps](https://github.com/axquiles/vesuvius-wraps) by axquiles shows where a traced surface moves to another sheet. [sheetwalk](https://github.com/musicowololo-source/sheetwalk) by musicowololo-source has other scrolls turn by turn.
 
-Thank you all, your sheets and programs showed me where mine goes wrong. If you find a wrong place, open an issue with it.
+Thank you all, your sheets and programs showed me where mine goes wrong.
 
 ## Files
 
