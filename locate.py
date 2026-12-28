@@ -27,6 +27,19 @@ def winding(turn, p):
     return turn + (-(a / (2 * np.pi) - SEAM)) % 1
 
 
+def part(q, ok, column):
+    """where a column of a turn should lie on the way round: a straight line through its nodes away from the seam"""
+    f, c = winding(0, q[ok]), np.argwhere(ok)[:, 1]
+    i = (f > .1) & (f < .9)
+    b, a = np.polyfit(c[i], f[i], 1) if i.sum() > 9 and np.ptp(c[i]) > 9 else (0, .5)
+    return a + b * column
+
+
+def runs_on(turn, p, should):
+    """the winding number of points on a turn. Its last nodes can lie just past the seam, there it goes on over the whole number"""
+    return turn + should + (winding(0, p) - should + .5) % 1 - .5
+
+
 def load(folder):
     if not (folder / 'z.tif').is_file():
         raise SystemExit(f'{folder}: no x.tif, y.tif and z.tif there')
@@ -82,29 +95,30 @@ def main():
         p, rc = q[ok], np.argwhere(ok)
         if not a.csv:
             p = p[np.random.default_rng(0).permutation(len(p))[:a.samples]]
-    D, A, T = [], [], []
+    D, A, T, E = [], [], [], []
     if not a.turns.is_dir():
         raise SystemExit(f'{a.turns}: no such folder')
     for f in sorted(x.parent for x in a.turns.glob('*/meta.json')):
         m = json.loads((f / 'meta.json').read_text())
         lo, hi = (np.array(b[::-1]) for b in m['bbox'])                    # stored as x, y, z
         if ((p >= lo - 240) & (p <= hi + 240)).all(1).any():
-            d, at = near(*load(f), p, 240 if point else a.far + 72)
-            D.append(d.astype(np.float32)), A.append(at.astype(np.float32)), T.append(m['turn'])
+            q0, ok0 = load(f)
+            d, at = near(q0, ok0, p, 240 if point else a.far + 72)
+            D.append(d.astype(np.float32)), A.append(at.astype(np.float32)), T.append(m['turn']), E.append(part(q0, ok0, at[:, 1]).astype(np.float32))
     if not T:
         raise SystemExit('no turn reaches that place')
-    D, A, T = np.array(D), np.array(A), np.array(T)
+    D, A, T, E = np.array(D), np.array(A), np.array(T), np.array(E)
     if point:
         d = D.min() * UM / 1000
         print('at z {} y {} x {}:'.format(*a.what), 'on this turn' if d <= .08 else 'on none of my turns, the nearest:' if np.isfinite(d) else f'no turn within {240 * UM / 1000:.2f} mm')
         for k in np.argsort(D[:, 0])[:3]:
             if np.isfinite(D[k, 0]):
-                print(f'turn {T[k]:3d}  winding {winding(T[k], p)[0]:6.2f}  {D[k, 0] * UM / 1000:6.3f} mm away  mesh PHerc1667_t{T[k]:03d}  row {A[k, 0, 0]:.0f}  column {A[k, 0, 1]:.0f}')
+                print(f'turn {T[k]:3d}  winding {runs_on(T[k], p, E[k])[0]:6.2f}  {D[k, 0] * UM / 1000:6.3f} mm away  mesh PHerc1667_t{T[k]:03d}  row {A[k, 0, 0]:.0f}  column {A[k, 0, 1]:.0f}')
         return
     k = D.argmin(0)
     on = D.min(0) <= a.far
     if a.csv:
-        w, second = winding(T[k], p), np.partition(D, 1, 0)[1] if len(D) > 1 else np.full(len(p), np.inf)
+        w, second = runs_on(T[k], p, E[k, np.arange(len(p))]), np.partition(D, 1, 0)[1] if len(D) > 1 else np.full(len(p), np.inf)
         with open(a.csv, 'w') as f:
             f.write('row,column,turn,winding,distance_um,next_turn_um\n')   # next_turn_um stays empty beyond 260 um
             for (r, c), t, v, d, e in zip(rc[on], T[k[on]], w[on], D.min(0)[on], second[on]):

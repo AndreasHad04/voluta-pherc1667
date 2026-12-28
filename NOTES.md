@@ -22,7 +22,7 @@ The [README](README.md) is the short version, [METHOD.md](METHOD.md) says how my
 |---|---|
 | turns | 41, from 2 to 42, counted from the core |
 | area | 1,023 cm², or 977 cm² when only squares with all four corners count |
-| height | 8.4 cm, planes 1,987 to 36,818, a high z is the bottom of the scroll. Laid flat the turns are 6.4 to 9.6 cm high, because the sheets are bent |
+| height | 8.4 cm, planes 1,987 to 36,818, a high z is the bottom of the scroll. Laid flat the turns are 6.7 to 9.6 cm high, because the sheets are bent |
 | length | 1.6 m side by side, 1.8 m on the strip with the gaps between the turns |
 | holes | with its own length and flat height for every turn it would be 1,422 cm², so 28% of that is holes |
 | smaller pieces | 45 in `second_layers/` with 9.1 cm² |
@@ -62,7 +62,7 @@ Where the sheet is creased or crushed, some of it has no grid points. When my pr
 
 A second step moves the two sides apart by whole grid steps until the gap is as wide as in the scan. Pieces of `second_layers/` that fit went into these gaps, 11.9 cm² in all. No grid point changed its place in the scan.
 
-After that some neighbours in the grid were more than 8 grid steps apart in the scan. I took 77 of the 4.4 million points out there, so that no two neighbours in the grid are more than 1.2 mm apart. 915 squares still have an edge over 0.6 mm, and all of them touch a mark.
+After that some neighbours in the grid were more than 8 grid steps apart in the scan. I took 77 of the 4.4 million points out there, so that no two neighbours in the grid are more than 1.23 mm apart. 1,005 squares still have an edge over 0.6 mm, and all of them touch a mark.
 
 The gaps were up to 4.9 mm high in the crushed core. In the smaller band they were up to 1.5 mm. On turns 22 to 36 they were 1 to 2.7 mm, mostly between planes 26,400 and 30,000.
 
@@ -118,6 +118,8 @@ The scroll was scanned in a case, and the scan is cut out along it. My outer tur
 
 The papyrus was measured on 16 planes, one drawn at random in every sixteenth of the height, and 28% of it has no turn. It's 19 to 29% between planes 9,300 and 24,500, 30 to 35% from plane 27,700 down and 38% at plane 7,955 in the crushed band. On 16 other planes it's 25.2%, so I say 25 to 28%. The wall of the case is as bright as papyrus, so the outermost 0.15 mm of the scan don't count. A missed sheet that touches one of mine counts as found, so it can be more.
 
+How much is missing depends on the rule. Papyrus counts as found when a turn lies within 77 µm. From one turn to the next there are 67 µm of papyrus in the plane. That's the middle value, nine places in ten have less than 125. So 77 µm is about one turn's worth. With 50 µm 42 to 44% is missing, with 38 µm 56 to 57%. A part of the rest is chance, because sheets lie close together: when I move all turns a quarter round the centre, 62 to 63% is missing by the 77 µm rule and 73 to 74% by the 50 µm rule.
+
 Further out the numbers are weakest on turns 37 to 41 between planes 8,900 and 22,900. Only 12% of the team's points have a turn of mine near there, and 68% of those have the right number.
 
 ### Turns 2 to 10
@@ -168,7 +170,7 @@ The Vesuvius Challenge has published 19 sheets of this scroll, each one piece of
 
 From `w035` outwards only 24% have the right turn, on the sheets inside of it 74%.
 
-`team_other_number.csv` lists the 276 areas of 1 mm² and more where a sheet of the team lies on my turn and has another number, 7.2 cm² together. The largest is on turn 37, row 411, column 178. They have no mark of their own, or the marks would be tested with the sheets that made them. Who is right there I haven't settled.
+`team_other_number.csv` lists the 276 areas of 1 mm² and more where a sheet of the team lies on my turn and has another number, 7.2 cm² together. The largest is on turn 37, row 411, column 178. They have no mark of their own, or the marks would be tested with the sheets that made them. All spots within 77 µm together are about 50 cm² of the team's sheets, that's the 5% from above. For the ten largest I weighed the papyrus up to the disputed sheet: the team is right at four, my turns at three (there two sheets of the team lie on one papyrus), and three stay open. Three of the four are one place, turns 34 to 37 between planes 29,500 and 32,000 on one side of the scroll, where my numbers are probably one too high. It's in `known_places.csv`.
 
 ### 20 random windows
 
@@ -183,7 +185,7 @@ Then 129 places were judged again by two fresh passes: the 81 from before, 10 fr
 | 30 to 42 | 45.8 cm | 7 | 6.5 cm |
 | all | 169.3 cm | 36 | 4.7 cm |
 
-So a turn jumps every 2.2 cm on turns 2 to 10 and every 6.0 cm further out. By chance alone that many faults on turns 2 to 10 would come about once in 90 draws. 28 are jumps to another sheet and 8 are folds cut short. Both passes agree on 20, and 14 have no mark. No random place was called a fault, and each pass found 7 of the 8 planted jumps.
+So a turn jumps every 2.2 cm on turns 2 to 10 and every 6.0 cm further out. If a fault could fall on every centimetre of line with the same chance, that many on turns 2 to 10 would come about once in 180 draws. 28 are jumps to another sheet and 8 are folds cut short. Both passes agree on 20, and 14 have no mark. No random place was called a fault, and each pass found 7 of the 8 planted jumps.
 
 Some faults were missed. A simulation gives about 50 jumps and cut folds on these lines, one every 3 cm or so, and 32 to 101 in nine of ten runs. In a run a place counts with a chance of 95% when both fresh passes call it a fault, and of 50% when one does. So a run can end below the 36. The search programs hit only one in 6 of the listed faults, so the 3 new ones they found stand for about 19 that were missed. The lines were followed before the creases were opened, their grid points are the same ones. The cm in the table are measured from the meshes, the count itself had 168 cm.
 
@@ -191,9 +193,9 @@ The README shows one of these faults (turn 24, plane 26,970) and a piece of turn
 
 ### Two other unrollings
 
-[Forrest](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1667/segments/max-unroll-20261227/) unrolled this scroll too. Where his surface and mine meet (1,009 cm²) the number is the same on 96.3% of the area. He uses the same winding model, and two programs that read one model can make the same mistake at the same place. So this shows that the counting is stable and not that it's right. `where_two_part.csv` lists the 424 areas of 1 mm² and more where they part, 13 cm² together, and all of them have mark 4. Another 24 cm² are smaller spots that aren't listed.
+[Forrest](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1667/segments/max-unroll-20261227/) unrolled this scroll too, and that README gives 852 cm² as trusted and 234 as most likely. Where that surface and mine meet (1,009 cm²) the number is the same on 96.3% of the area. Both use the same winding model, and two programs that read one model can make the same mistake at the same place. So this shows that the counting is stable and not that it's right. `where_two_part.csv` lists the 424 areas of 1 mm² and more where they part, 13 cm² together, and all of them have mark 4. It also says which number the team's sheets have there: at least 8 of their points have to speak for it, and more than three times as many as for the other one. Another 24 cm² are smaller spots that aren't listed.
 
-The team's sheets agree with my number on 2.2 cm² of these areas and with his on 1.4 cm². On 9.5 cm² they can't tell.
+The team's sheets agree with my number on 2.2 cm² of these areas and with Forrest's on 1.4 cm². On 9.5 cm² they can't tell.
 
 [scrollturns](https://github.com/NikhilGogu/scrollturns) by NikhilGogu has more area than mine, 1,158 cm². Its page gives 63% for the right turn within 38 µm on the same sheets, measured in its own way. Its [page on other rolls](https://github.com/NikhilGogu/scrollturns/blob/main/evaluation/OTHER_ROLLS.md) says that "a second layer lies on the sheet at all heights" where its count has one turn too many, at `w017`. As I read it that's the place of my glued joint, and the best support for it that doesn't come from me. Thank you.
 
@@ -233,7 +235,7 @@ The scan has specks of masked air, and the model draws thin rings around them. I
 
 On turn 17 the scan holds 1.7 times the papyrus of the turns around it. The new sheet begins with a free edge on the outer side of the old one, and for 15 to 18 mm both lie on each other. That was counted at five planes from 9,365 to 18,229, all in the upper half of the scroll. The picture is plane 20,242, a little below the middle. Further down I can't tell where the old sheet ends. It looks like two papyrus sheets that are glued together.
 
-The sheet nearer the core lies on top, seen from the written side. So it's right over left, and in most Greek rolls it's left over right. I'd be glad if a papyrologist had a look.
+Which sheet lies on top I can't tell yet. When I follow the layers in the scan, the sheet from outside runs into the layer on the core side at 17 of 23 planes. That would be left over right, as in most Greek rolls. But following a single sheet that way slips by about one sheet in 5 mm, so that's no proof. I'd be glad if a papyrologist had a look.
 
 ![The glued joint in one plane of the scan](figures/joint.jpg)
 
@@ -241,17 +243,16 @@ The sheet nearer the core lies on top, seen from the written side. So it's right
 
 `glued_strips/PHerc1667_t017_strip` is the beginning of the new sheet, 11.0 cm². Take it as a hint and not as a surface: in the middle it lies 188 µm from turn 17, which is more than a sheet, and its width goes from 2 to 25 mm. The zips don't have it.
 
-Four more places have more papyrus than one sheet. They were found by weight and not followed through the scan.
+Three more places have more papyrus than one sheet. They were found by weight and not followed through the scan. All four lie on one side of the scroll, within a fifth of the way round. By chance that happens about once in 30 times, so some of them may be sheets pressed together there and no joints.
 
 | joint | on turn | place on the strip | papyrus against the turns around it | at how many heights | how sure |
 |---|---|---|---|---|---|
-| 1 | 35 | 45.2 to 46.6 cm | 1.62 times | 4 of 5 | by weight only, a guess |
-| 2 | 23 | 118.0 to 119.3 cm | 1.79 times | 7 of 8 | by weight only |
-| 3 | 20 | 132.8 to 134.2 cm | 1.85 times | 8 of 8 | by weight only |
-| 4 | 17 | 144.8 to 146.4 cm | 1.7 times | 6 of 8 | followed in the scan |
-| 5 | 9 | 168.5 to 169.4 cm | 1.85 times | 7 of 8 | by weight only |
+| 1 | 23 | 118.0 to 119.3 cm | 1.79 times | 7 of 8 | by weight only |
+| 2 | 20 | 132.8 to 134.2 cm | 1.85 times | 8 of 8 | by weight only |
+| 3 | 17 | 144.8 to 146.4 cm | 1.7 times | 6 of 8 | followed in the scan |
+| 4 | 9 | 168.5 to 169.4 cm | 1.85 times | 7 of 8 | by weight only |
 
-Joint 1 is a guess. Weighed again on 16 other planes it has 0.9 to 1.2 times a usual sheet, the others have 1.6 to 2.0 times. The places count from the left end of the strip, like the page does. `joints.csv` has them in the scan and in the mesh too.
+Weighed again on 16 other planes they have 1.6 to 2.0 times a usual sheet. A fifth place, on turn 35, had only 0.9 to 1.2 times there, so I took it off the list. The places count from the left end of the strip, like the page does. `joints.csv` has them in the scan and in the mesh too.
 
 ## Where the surface lies in the sheet
 
@@ -261,7 +262,7 @@ At 14,550 places where a sheet stands alone, the surface lies 24 µm (10 voxels)
 
 [METHOD.md](METHOD.md) has the steps, this belongs to this scroll only:
 
-- The cut wants a way of 10 voxels across the layers, softer steps get past it. Steps of more than 1.2 mm from one grid point to the next were cut as well, 8 of them.
+- The cut wants a way of 10 voxels across the layers, softer steps get past it. Steps of more than 1.23 mm from one grid point to the next were cut as well, 8 of them.
 - It ran on one graphics card for about 4.5 hours: 2.0 for the winding model, 14 minutes for the count, the rest for cuts, ink and pictures.
 - The code follows under MIT in January 2027.
 
@@ -292,7 +293,7 @@ Thank you all, your sheets and programs showed me where mine goes wrong. If you 
 | `windows.csv` | the random windows: plane, edges, faults, and cm of line on the three groups of turns |
 | `by_lot.csv` | the 36 faults in them with place, row and column. `found_in_pass` is the pass that calls it a fault, `marked` says if a mark lies within 0.15 mm |
 | `known_places.csv` | 42 places where a turn is wrong: these faults and 6 beside a team sheet. `mm_from_turn` is how far the place lies from the turn |
-| `joints.csv` | the 5 places that may be glued joints |
+| `joints.csv` | the 4 places that may be glued joints |
 | `ink_places.csv` | windows where rows of ink stand out, with the middle in the mesh and in the scan |
 | `team_sheets.csv` | the team's sheets beside my numbers. Places are every third row and column of their meshes |
 | `locate.py`, `centre.csv` | which turns a segment lies on (`python locate.py turns my_segment`) or a point (`python locate.py turns 19839 2769 5630`), and the centre line it uses |
