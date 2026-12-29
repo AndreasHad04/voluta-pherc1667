@@ -58,7 +58,7 @@ More than 100 means that the turn is longer there than in the middle of the scro
 
 ### Creases
 
-Where the sheet is creased or crushed, some of it has no grid points. When my program lays a turn flat, it pushes the two sides of such a gap together. The papyrus between them is hidden then, and the height on the picture is too short.
+Where the sheet is creased or crushed, some of it has no grid points. When a turn is laid flat, the two sides of such a gap get pushed together. The papyrus between them is hidden then, and the height on the picture is too short.
 
 A second step moves the two sides apart by whole grid steps until the gap is as wide as in the scan. Pieces of `second_layers/` that fit went into these gaps, 11.9 cm² in all. No grid point changed its place in the scan.
 
