@@ -1,6 +1,6 @@
 # Notes on VOLUTA PHerc. 1667
 
-This is a first pass. 25 to 28% of the papyrus is on none of my turns, and in places a turn jumps to the sheet next to it. The marks show only a part of that, so look at the scan before you build on a spot.
+25 to 28% of the papyrus is on none of my turns, and in places a turn jumps to the sheet next to it. The marks show only a part of that, so look at the scan before you build on a spot.
 
 The [README](README.md) is the short version, [METHOD.md](METHOD.md) says how my scrolls are made. A plane is a z in voxels of the 2.399 µm scan 20251217075048, a place is z, y, x.
 
@@ -223,7 +223,7 @@ The team has read its own sheets with the same kind of model. Laid on my turns, 
 
 [Studio](https://huggingface.co/paranke/vesuvius-studio-multiscroll-cpt-20261023) by Priyank Aranke is a different public model. On the same turns, read at 9.6 µm, its ink has a correlation of 0.66 with this one, and 0.19 when I move it by 5 mm. Both can be wrong at the same place, on cracks for example.
 
-The ink is what a model sees, not a reading, and no papyrologist has looked at it. Every place with papyrus on the turns has an ink value.
+The ink comes from a model, and no papyrologist has looked at it. Every place with papyrus on the turns has an ink value.
 
 The pictures show the model's output as it is, `PHerc1667_ink.zip` in the release has it at 9.6 µm a pixel.
 

@@ -1,11 +1,11 @@
-# VOLUTA PHerc. 1667: a first pass, 41 turns with ink, 25 to 28% of the papyrus still missing
+# VOLUTA PHerc. 1667: 41 turns with ink, 25 to 28% of the papyrus still missing
 
 [![Strip](figures/strip.jpg)](https://andreashad04.github.io/voluta-pherc1667/)
 *Violet lies over a hole, yellow is stretched, orange may have the wrong number.*
 
 **[Open the strip in your browser](https://andreashad04.github.io/voluta-pherc1667/)**, [roll it open](https://andreashad04.github.io/voluta-pherc1667/unroll/) or watch [the film](https://andreashad04.github.io/voluta-pherc1667/film/).
 
-This is a first pass over Scroll 4 from the public 2.4 µm scan (volume 20251217075048, places are z, y, x in its voxels). I used two public models, winding model v3 by Sean Johnson and the team for the sheets and the team's [ink_canonical_2um](https://huggingface.co/scrollprize/ink_canonical_2um) for the ink. It's 41 turns with 1,023 cm² (977 by full squares). Side by side they're 1.6 m long, laid flat up to 9.6 cm high, and 28% of that is holes.
+I unrolled Scroll 4 from the public 2.4 µm scan (volume 20251217075048, places are z, y, x in its voxels). I used two public models, winding model v3 by Sean Johnson and the team for the sheets and the team's [ink_canonical_2um](https://huggingface.co/scrollprize/ink_canonical_2um) for the ink. It's 41 turns with 1,023 cm² (977 by full squares). Side by side they're 1.6 m long, laid flat up to 9.6 cm high, and 28% of that is holes.
 
 25 to 28% of the papyrus is on none of my turns (none within 77 µm). With a stricter limit of 50 µm it's 42 to 44%. In many places a turn jumps to the sheet next to it, so look at the scan first.
 
@@ -27,7 +27,7 @@ I made it for people who fit or check a numbering. Each turn is a folder in `tur
 - **Against [Forrest's unrolling](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1667/segments/max-unroll-20261227/).** Where the two meet they have the same number on 96.3% of the area. Both use the same winding model, so that's no proof.
 - **In 20 random windows.** Checked line by line, twice. On 168 cm of line there are 36 places where a turn jumps to another sheet or cuts a fold short, 14 of them without a mark. That's one every 2.2 cm on turns 2 to 10 and every 6.0 cm further out. With the missed ones it's about 50, maybe up to 100.
 - **Where it's bad.** Between planes 6,500 and 9,000 the core is crushed, 25% of turns 4 to 14 is missing there. Turns 37 to 42 are only pieces. From turn 26 outwards one side is torn.
-- **The ink** is what a model sees, and no papyrologist has looked at it. 89 fields are only dark, without letters (`ink_dark_fields.csv`).
+- **The ink** comes from a model, and no papyrologist has looked at it. 89 fields are only dark, without letters (`ink_dark_fields.csv`).
 
 ![Scan](figures/section.jpg)
 *A: 24 mm of turn 25 laid flat, and the same line in plane 16,653 of the scan with my turn as dots. It's a random piece without holes or known faults (3 of the 41 turns have one). B: a counted fault on turn 24 (plane 26,970). In the ring my turn drops onto the sheet below.*
