@@ -27,7 +27,7 @@ I made it for people who fit or check a numbering. Each turn is a folder in `tur
 - **Against [Forrest's unrolling](https://dl.ash2txt.org/community-uploads/forrest/volcomp/PHerc1667/segments/max-unroll-20261227/).** Where the two meet they have the same number on 96.3% of the area. Both use the same winding model, so that's no proof.
 - **In 20 random windows.** Checked line by line, twice. On 168 cm of line there are 36 places where a turn jumps to another sheet or cuts a fold short, 14 of them without a mark. That's one every 2.2 cm on turns 2 to 10 and every 6.0 cm further out. With the missed ones it's about 50, maybe up to 100.
 - **Where it's bad.** Between planes 6,500 and 9,000 the core is crushed, 25% of turns 4 to 14 is missing there. Turns 37 to 42 are only pieces. From turn 26 outwards one side is torn.
-- **The ink** comes from a model, and no papyrologist has looked at it. 89 fields are only dark, without letters (`ink_dark_fields.csv`).
+- **The ink** comes from a model. 89 fields are only dark, without letters (`ink_dark_fields.csv`).
 
 ![Scan](figures/section.jpg)
 *A: 24 mm of turn 25 laid flat, and the same line in plane 16,653 of the scan with my turn as dots. It's a random piece without holes or known faults (3 of the 41 turns have one). B: a counted fault on turn 24 (plane 26,970). In the ring my turn drops onto the sheet below.*
