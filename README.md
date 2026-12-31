@@ -12,7 +12,7 @@ I unrolled Scroll 4 from the public 2.4 µm scan (volume 20251217075048, places 
 21% of the papyrus is still on none of these turns (none within 77 µm). With a stricter limit of 50 µm it's 38%. The folder `turns/` is without the new ground, there it's 25 to 28% and 42 to 44%. In many places a turn jumps to the sheet next to it, so look at the scan first.
 
 ![Filled](figures/filled.jpg)
-*Four of the 40 new places I looked at, before and after. Old ground is green, new ground orange. In the last one the new piece has the number of turn 31 but lies on the sheet of turn 30. 4 of the 40 are wrong, at 6 more I couldn't tell.*
+*Four of 40 random new places, before and after. Old ground is green, new ground orange. In the last one the new piece has the number of turn 31 but lies on the sheet of turn 30. 4 of the 40 are wrong, 6 more can't be told.*
 
 ![Ink](figures/ink.jpg)
 *Turns 23 and 22 with the ink as the model gave it, white is a hole. The [release page](https://github.com/AndreasHad04/voluta-pherc1667/releases/latest) has the ink of every turn at 9.6 µm a pixel.*

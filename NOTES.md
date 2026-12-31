@@ -99,7 +99,7 @@ I tested it on the strip the team traced by hand (segment 20260612121456-w011), 
 | papyrus without a turn within 77 µm (16 planes) | 26.1% | 20.7% |
 | papyrus without a turn within 50 µm (16 planes) | 42.3% | 37.7% |
 
-I looked at 40 random new places in the scan. 4 are wrong: 2 hang in air, 1 lies on the sheet of the next turn and 1 is tangled. At 6 more I couldn't tell. I mended my count once along that strip, so it's no clean test of the numbers themselves.
+Of 40 random new places, held against the scan, 4 are wrong: 2 hang in air, 1 lies on the sheet of the next turn and 1 is tangled. 6 more can't be told. I mended my count once along that strip, so it's no clean test of the numbers themselves.
 
 `runs.tif` tells where the numbers are safest. I ran another open program, [vesuvius-pipeline](https://github.com/daviddemeij/vesuvius-pipeline), over the whole scroll six times with different winding models and windows. `runs.tif` counts how many of the six keep the same steps between the sheets round a point (0 to 6, 255 where I didn't ask). On the strip all six agree at 70% of the pieces that lie on papyrus. There 98% are right, elsewhere 86 to 89%, depending on how I count.
 
@@ -195,9 +195,9 @@ From `w035` outwards only 24% have the right turn, on the sheets inside of it 74
 
 ### 20 random windows
 
-The seed (2129) was written down first, then 20 windows of 5 x 5 mm were drawn over all turns and heights. Every line in them was followed on the enlarged scan, [METHOD.md](METHOD.md) says how. It took two passes, and the second one didn't get the list of the first.
+The seed (2129) was written down first, then 20 windows of 5 x 5 mm were drawn over all turns and heights. Every line in them was followed on the enlarged scan, [METHOD.md](METHOD.md) says how. It was done twice, the second time without the list of the first.
 
-Then 129 places were judged again by two fresh passes: the 81 from before, 10 from search programs, 30 random ones and 8 jumps put in on purpose. A fault is a place that at least one of these two calls one.
+Then 129 places were judged twice more, each time from the start: the 81 from before, 10 from search programs, 30 random ones and 8 jumps put in on purpose. A fault is a place that at least one of these two calls one.
 
 | turns | line | faults | one every |
 |---|---|---|---|
@@ -208,7 +208,7 @@ Then 129 places were judged again by two fresh passes: the 81 from before, 10 fr
 
 So a turn jumps every 2.2 cm on turns 2 to 10 and every 6.0 cm further out. If a fault could fall on every centimetre of line with the same chance, that many on turns 2 to 10 would come about once in 180 draws. 28 are jumps to another sheet and 8 are folds cut short. Both passes agree on 20, and 14 have no mark. No random place was called a fault, and each pass found 7 of the 8 planted jumps.
 
-Some faults were missed. A simulation gives about 50 jumps and cut folds on these lines, one every 3 cm or so, and 32 to 101 in nine of ten runs. In a run a place counts with a chance of 95% when both fresh passes call it a fault, and of 50% when one does. So a run can end below the 36. The search programs hit only one in 6 of the listed faults, so the 3 new ones they found stand for about 19 that were missed. The lines were followed before the creases were opened, their grid points are the same ones. The cm in the table are measured from the meshes, the count itself had 168 cm.
+Some faults were missed. A simulation gives about 50 jumps and cut folds on these lines, one every 3 cm or so, and 32 to 101 in nine of ten runs. In a run a place counts with a chance of 95% when both of the later calls say fault, and of 50% when one does. So a run can end below the 36. The search programs hit only one in 6 of the listed faults, so the 3 new ones they found stand for about 19 that were missed. The lines were followed before the creases were opened, their grid points are the same ones. The cm in the table are measured from the meshes, the count itself had 168 cm.
 
 The README shows one of these faults (turn 24, plane 26,970) and a piece of turn 25 (plane 16,653).
 
