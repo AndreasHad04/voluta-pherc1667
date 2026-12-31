@@ -1,6 +1,6 @@
 # Notes on VOLUTA PHerc. 1667
 
-25 to 28% of the papyrus is on none of my turns, and in places a turn jumps to the sheet next to it. The marks show only a part of that, so look at the scan before you build on a spot.
+21% of the papyrus is on none of my turns (25 to 28% without the new ground of version 1.1), and in places a turn jumps to the sheet next to it. The marks show only a part of that, so look at the scan before you build on a spot.
 
 The [README](README.md) is the short version, [METHOD.md](METHOD.md) says how my scrolls are made. A plane is a z in voxels of the 2.399 µm scan 20251217075048, a place is z, y, x.
 
