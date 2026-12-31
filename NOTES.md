@@ -84,6 +84,27 @@ These 45 pieces have the number of a turn but stay outside of it. Most of their 
 
 At 72% of the places where a sheet of the team tells, their number is right. For the pieces that went back it's 86%, for the rest of my turns 95%. On the page they lie about 0.6 mm beside their true place. `locate.py second_layers` leaves out the letter of a piece, so `t013b` comes out as `t013`.
 
+### The filled turns
+
+`PHerc1667_turns_filled.zip` has the turns with grid points 77 µm apart. Where a turn had a hole, a program guessed the sheet from the turns beside it, asked two winding models for the number and moved each point onto papyrus of the scan. Small holes, 8.9 cm² together, got a smooth surface from rim to rim. Where the scan has no papyrus the hole stays. That's 91.4 cm² of new ground, and it has mark 5.
+
+I tested it on the strip the team traced by hand (segment 20260612121456-w011), at places I had set aside before I started. A place counts when a turn lies within 77 µm of it.
+
+| | before | filled |
+|---|---|---|
+| both ends of 5 mm on one sheet (29,875 pieces) | 79.7% | 88.0% |
+| the same where both ends lie on papyrus (21,781 pieces) | 84.7% | 92.1% |
+| two sheets apart where the strip is two apart (11,094 pairs) | 85.2% | 92.4% |
+| on another sheet, pieces and pairs | 4.0% and 3.9% | 4.3% and 4.1% |
+| papyrus without a turn within 77 µm (16 planes) | 26.1% | 20.7% |
+| papyrus without a turn within 50 µm (16 planes) | 42.3% | 37.7% |
+
+I looked at 40 random new places in the scan. 4 are wrong: 2 hang in air, 1 lies on the sheet of the next turn and 1 is tangled. At 6 more I couldn't tell. I mended my count once along that strip, so it's no clean test of the numbers themselves.
+
+`runs.tif` tells where the numbers are safest. I ran another open program, [vesuvius-pipeline](https://github.com/daviddemeij/vesuvius-pipeline), over the whole scroll six times with different winding models and windows. `runs.tif` counts how many of the six keep the same steps between the sheets round a point (0 to 6, 255 where I didn't ask). On the strip all six agree at 70% of the pieces that lie on papyrus. There 98% are right, elsewhere 86 to 89%, depending on how I count.
+
+The ink maps, the pictures and the page show the turns before the filling.
+
 ### The four marks
 
 | `mark.tif` | what it means | area of the turns |
